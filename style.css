@@ -61,8 +61,9 @@ html, body {
 /* ===== APP WRAPPER ===== */
 .app-container {
   position: relative;
-  width: 100%; height: 100%;
-  max-width: 540px;
+  width: 100%;
+  height: 100%;
+  max-width: 620px;
   margin: 0 auto;
   overflow: hidden;
 }
@@ -1258,25 +1259,261 @@ html, body {
 }
 
 /* ================================================================
-   RESPONSIVE — tablet & pc
+   RESPONSIVE DESIGN: MOBILE (PORTRAIT & LANDSCAPE), TABLET & PC
    ================================================================ */
-@media (min-width: 540px) {
-  .app-container { border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
-  .modal-card    { border-radius: var(--r-lg); margin-bottom: 2rem; }
-  .modal-overlay { align-items: center; }
+
+/* TABLET & DESKTOP (telas verticais médias e grandes) */
+@media (min-width: 620px) and (min-height: 541px) {
+  .app-container {
+    max-width: 760px;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+  }
+  .game-word {
+    font-size: clamp(3.2rem, 8vw, 5.5rem);
+  }
+  .modal-card {
+    border-radius: var(--r-lg);
+    margin-bottom: 2rem;
+  }
+  .modal-overlay {
+    align-items: center;
+  }
 }
 
-@media (min-width: 1024px) {
-  .categories-grid { grid-template-columns: 1fr 1fr; gap: .75rem; }
-  .game-word { font-size: clamp(3rem, 7vw, 5rem); }
+@media (min-width: 1024px) and (min-height: 600px) {
+  .app-container {
+    max-width: 920px;
+  }
+  .categories-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .category-card:last-child {
+    grid-column: span 3;
+  }
+  .game-word {
+    font-size: clamp(3.8rem, 7vw, 6rem);
+  }
 }
 
-/* Landscape on mobile: smaller header & word */
-@media (max-height: 500px) and (orientation: landscape) {
-  .app-header { padding: .6rem 1.25rem; }
-  .game-word { font-size: clamp(1.6rem, 7vw, 3rem); }
-  .game-action-btn { padding: .5rem .4rem; min-height: 48px; }
-  .game-action-btn .btn-icon { font-size: .9rem; }
-  .game-action-btn .btn-label { font-size: .6rem; }
-  .tap-dot { width: 8px; height: 8px; }
+/* ================================================================
+   MODO HORIZONTAL / LANDSCAPE (TELEFONE NA TESTA)
+   A experiência principal do jogo — usa 100% da largura da tela!
+   ================================================================ */
+@media (orientation: landscape) and (max-height: 540px) {
+  /* Contêiner ocupa toda a tela na horizontal */
+  .app-container {
+    max-width: 100% !important;
+    border: none;
+  }
+
+  /* TELA INICIAL NA HORIZONTAL */
+  #screen-home {
+    padding-left: max(1.2rem, env(safe-area-inset-left));
+    padding-right: max(1.2rem, env(safe-area-inset-right));
+  }
+  .app-header {
+    padding: 0.5rem 1rem;
+  }
+  .banner-quick-info {
+    padding: 0.4rem 1rem;
+    gap: 0.4rem;
+  }
+  .categories-section {
+    padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+  }
+  .categories-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+  .category-card {
+    padding: 0.7rem 0.8rem;
+    gap: 0.3rem;
+  }
+  .category-card:last-child {
+    grid-column: span 3;
+    padding: 0.6rem 1rem;
+  }
+  .category-icon-box {
+    width: 30px;
+    height: 30px;
+    font-size: 1rem;
+  }
+  .category-name {
+    font-size: 0.82rem;
+  }
+  .category-desc {
+    font-size: 0.68rem;
+  }
+
+  /* TELA DE CONTAGEM REGRESSIVA NA HORIZONTAL */
+  #screen-countdown {
+    padding: 0.5rem max(1.5rem, env(safe-area-inset-left));
+    gap: 0.4rem;
+    justify-content: center;
+  }
+  .countdown-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    max-width: 720px;
+  }
+  .countdown-phone-illustration {
+    font-size: 2.2rem;
+  }
+  .countdown-text-wrap {
+    text-align: left;
+  }
+  .countdown-instruction {
+    font-size: 1.15rem;
+    max-width: 280px;
+    line-height: 1.2;
+  }
+  .countdown-sub {
+    font-size: 0.78rem;
+    max-width: 260px;
+  }
+  .countdown-number {
+    font-size: clamp(4.2rem, 15vw, 6.5rem);
+    min-width: 100px;
+    line-height: 1;
+  }
+  .countdown-tip {
+    font-size: 0.72rem;
+    padding: 0.25rem 0.7rem;
+    margin-top: 0.2rem;
+  }
+
+  /* TELA DO JOGO NA HORIZONTAL (TELEFONE NA TESTA) */
+  #screen-game {
+    padding: 0.35rem max(1.2rem, env(safe-area-inset-left)) max(0.4rem, env(safe-area-inset-bottom)) max(1.2rem, env(safe-area-inset-right));
+    justify-content: space-between;
+  }
+
+  .game-top-bar {
+    padding: 0.15rem 0;
+  }
+  .game-badge,
+  .score-badge,
+  .game-timer-corner {
+    padding: 0.22rem 0.55rem;
+    font-size: 0.72rem;
+  }
+
+  .game-center-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    gap: 0.2rem;
+  }
+
+  .word-category-hint {
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+  }
+
+  .game-word {
+    font-size: clamp(2.6rem, 9vw, 5.2rem);
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    max-width: 95vw;
+    word-break: normal;
+  }
+
+  .tap-progress-container {
+    gap: 0.2rem;
+    margin-top: 0.15rem;
+  }
+  .tap-instruction-label {
+    font-size: 0.65rem;
+  }
+  .tap-dots {
+    gap: 0.45rem;
+  }
+  .tap-dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .game-bottom-bar {
+    gap: 0.5rem;
+    padding: 0.2rem 0;
+  }
+  .game-action-btn {
+    min-height: 42px;
+    padding: 0.35rem 0.6rem;
+    flex-direction: row;
+    gap: 0.4rem;
+  }
+  .game-action-btn .btn-icon {
+    font-size: 1rem;
+    line-height: 1;
+  }
+  .game-action-btn .btn-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  /* TELA DE RESULTADO NA HORIZONTAL */
+  #screen-timesup {
+    padding: 0.6rem max(1.2rem, env(safe-area-inset-left));
+  }
+  .timesup-card {
+    max-width: 700px;
+    gap: 0.65rem;
+  }
+  .timesup-header {
+    padding-top: 0.2rem;
+    gap: 0.15rem;
+  }
+  .timesup-emoji {
+    font-size: 1.6rem;
+  }
+  .timesup-title {
+    font-size: 1.35rem;
+    letter-spacing: -0.5px;
+  }
+  .timesup-subtitle {
+    font-size: 0.76rem;
+  }
+  .score-summary-box {
+    padding: 0.65rem 0.9rem;
+    gap: 1rem;
+  }
+  .score-big-circle {
+    width: 58px;
+    height: 58px;
+  }
+  .score-num {
+    font-size: 1.5rem;
+  }
+  .score-lbl {
+    font-size: 0.5rem;
+  }
+  .endround-countdown {
+    padding: 0.5rem 0.8rem;
+    gap: 0.75rem;
+  }
+  .endround-ring-wrap {
+    width: 42px;
+    height: 42px;
+  }
+  .endround-num {
+    font-size: 1rem;
+  }
+  .endround-label {
+    font-size: 0.72rem;
+  }
+  .btn-skip-endround {
+    padding: 0.25rem 0.65rem;
+    font-size: 0.72rem;
+  }
 }

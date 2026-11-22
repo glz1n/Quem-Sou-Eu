@@ -99,7 +99,10 @@ class HeadsUpGame {
     this.endroundCountdownNum = document.getElementById('endround-countdown-num');
     this.btnSkipEndround = document.getElementById('btn-skip-endround');
 
-    // Elementos da Tela de Fim de Jogo (Acabou o Tempo)
+    // Elementos da Tela de Fim de Jogo (Acabou o Tempo / Vitória)
+    this.timesupEmoji = document.querySelector('.timesup-emoji');
+    this.timesupTitle = document.querySelector('.timesup-title');
+    this.timesupSubtitle = document.querySelector('.timesup-subtitle');
     this.finalScoreNumber = document.getElementById('final-score-number');
     this.finalCategoryName = document.getElementById('final-category-name');
     this.finalTimeUsed = document.getElementById('final-time-used');
@@ -395,7 +398,7 @@ class HeadsUpGame {
 
       card.addEventListener('click', () => {
         sounds.playTap();
-        this.startCountdown(category);
+        this.startNewGame(category);
       });
 
       this.categoriesGrid.appendChild(card);
@@ -483,20 +486,32 @@ class HeadsUpGame {
     }
   }
 
-  // Iniciar a Contagem Regressiva 3, 2, 1, JÁ!
+  // Inicia uma nova sessão de jogo com a categoria escolhida
+  startNewGame(category) {
+    this.currentCategory = category;
+    this.score = 0;
+    this.usedWords = new Set();
+    this.correctWords = [];
+    this.skippedWords = [];
+    this.wordsQueue = this.shuffleWords(category.words);
+    this.startCountdown(category);
+  }
+
+  // Iniciar a Contagem Regressiva 5, 4, 3, 2, 1, JÁ!
   startCountdown(category) {
     this.currentCategory = category;
+    clearInterval(this.countdownInterval);
+    clearInterval(this.endroundCountdownInterval);
     this.showScreen('countdown');
 
     // Liga o Screen Wake Lock já na contagem
     this.enableKeepScreenAlive();
 
-    let count = 3;
+    let count = 5;
     this.countdownNumber.textContent = count;
     sounds.playCountdownTick();
     this.vibrate(60);
 
-    clearInterval(this.countdownInterval);
     this.countdownInterval = setInterval(() => {
       count--;
       if (count > 0) {
@@ -524,13 +539,8 @@ class HeadsUpGame {
     return arr;
   }
 
-  // Iniciar a Rodada de Jogo
+  // Iniciar a Rodada de Jogo (palavra atual)
   startRound() {
-    this.wordsQueue = this.shuffleWords(this.currentCategory.words);
-    this.usedWords = new Set(); // proteção anti-repetição
-    this.correctWords = [];
-    this.skippedWords = [];
-    this.score = 0;
     this.timeRemaining = this.settings.roundTime;
     this.isTimerPaused = false;
     this.resetTapCounter();
@@ -540,7 +550,7 @@ class HeadsUpGame {
 
     // Atualiza cabeçalho do jogo
     this.gameCategoryBadge.textContent = `${this.currentCategory.icon} ${this.currentCategory.name}`;
-    this.gameScoreDisplay.textContent = '0';
+    this.gameScoreDisplay.textContent = this.score;
     this.gameCategoryHint.textContent = this.currentCategory.name;
 
     this.showScreen('game');
@@ -662,34 +672,26 @@ class HeadsUpGame {
     this.score++;
     this.gameScoreDisplay.textContent = this.score;
 
-    // Atualiza texto da tela de sucesso
-    this.successWordText.textContent = this.currentWord;
-
-    // Som, vibração e confetes
+    // Som de acerto, vibração e confetes
     sounds.playCorrect();
     this.vibrate([100, 60, 150]);
-    if (confetti) confetti.burst(65);
+    if (confetti) confetti.burst(75);
 
-    // Flash verde por 1.5s, depois próxima palavra automaticamente
-    this.showScreen('success');
-    this.gameState = 'SUCCESS';
-
-    setTimeout(() => {
-      if (this.gameState === 'SUCCESS') {
-        this.showScreen('game');
-        this.gameState = 'PLAYING';
-        this.nextWord();
-      }
-    }, 1500);
+    // Finaliza a rodada com vitória e vai direto para a tela de resultado (10s com opção de pular)
+    this.endRound('WIN');
   }
 
-  // Pular palavra
+  // Pular palavra (troca a palavra e reseta o cronômetro para não deixar na desvantagem)
   skipWord() {
     if (!this.isPlaying()) return;
 
     sounds.playSkip();
     this.vibrate(80);
     this.skippedWords.push(this.currentWord);
+
+    // RESET DO CRONÔMETRO DA RODADA:
+    this.timeRemaining = this.settings.roundTime;
+    this.updateTimerDisplay();
 
     // Animação de saída para a esquerda
     this.wordCardWrapper.style.transform = 'translateX(-35px) scale(0.94)';
@@ -732,7 +734,7 @@ class HeadsUpGame {
       // Fim do tempo
       if (this.timeRemaining <= 0) {
         clearInterval(this.timerInterval);
-        this.endRound();
+        this.endRound('TIMEOUT');
       }
     }, 1000);
   }
@@ -751,9 +753,9 @@ class HeadsUpGame {
   }
 
   // ==========================================================================
-  // FIM DA RODADA (ACABOU O TEMPO!)
+  // FIM DA RODADA (GANHANDO OU PERDENDO -> TELA DE RESULTADO 10s)
   // ==========================================================================
-  endRound() {
+  endRound(outcome = 'TIMEOUT') {
     clearInterval(this.timerInterval);
     clearInterval(this.countdownInterval);
     clearInterval(this.successCountdownInterval);
@@ -762,8 +764,30 @@ class HeadsUpGame {
     // Libera o Wake Lock quando a rodada termina
     this.disableKeepScreenAlive();
 
-    sounds.playTimesUp();
-    this.vibrate([200, 100, 200]);
+    const isWin = outcome === 'WIN';
+
+    if (isWin) {
+      sounds.playCorrect();
+      this.vibrate([100, 60, 150]);
+      if (confetti) confetti.burst(75);
+    } else {
+      sounds.playTimesUp();
+      this.vibrate([200, 100, 200]);
+    }
+
+    // Configura o cabeçalho para Vitória ou Tempo Esgotado
+    if (this.timesupEmoji) {
+      this.timesupEmoji.textContent = isWin ? '🎉' : '⏰';
+    }
+    if (this.timesupTitle) {
+      this.timesupTitle.textContent = isWin ? 'VOCÊ ACERTOU!' : 'ACABOU O TEMPO!';
+      this.timesupTitle.style.color = isWin ? 'var(--green)' : 'var(--text)';
+    }
+    if (this.timesupSubtitle) {
+      this.timesupSubtitle.innerHTML = isWin
+        ? `Mandou bem! Palavra: <strong style="color:var(--text);font-size:1.05em">${this.currentWord}</strong>`
+        : `A rodada acabou! A palavra era: <strong style="color:var(--text);font-size:1.05em">${this.currentWord}</strong>`;
+    }
 
     // Preenche dados do resumo
     this.finalScoreNumber.textContent = this.score;
@@ -780,22 +804,17 @@ class HeadsUpGame {
         tag.textContent = `✓ ${word}`;
         this.wordsRecapList.appendChild(tag);
       });
-
-      // Confete se acertou pelo menos 1
-      if (confetti) {
-        setTimeout(() => confetti.burst(50), 300);
-      }
     } else {
-      this.wordsRecapList.innerHTML = '<span class="words-tags-empty">Nenhuma palavra acertada nesta rodada. Tente novamente!</span>';
+      this.wordsRecapList.innerHTML = '<span class="words-tags-empty">Nenhuma palavra acertada ainda. Continue tentando!</span>';
     }
 
     this.showScreen('timesup');
 
-    // Inicia o countdown de 10s para próxima rodada
+    // Inicia o countdown de 10s para a próxima rodada da mesma categoria
     this.startEndroundCountdown(10);
   }
 
-  // Countdown de 10s na tela de resultado — ao acabar, vai pra 3-2-1 da mesma categoria
+  // Countdown de 10s na tela de resultado — ao acabar, vai pra 5-4-3-2-1 da mesma categoria
   startEndroundCountdown(seconds) {
     clearInterval(this.endroundCountdownInterval);
 
@@ -829,14 +848,15 @@ class HeadsUpGame {
     }, 1000);
   }
 
-  // Pular o countdown de 10s — vai direto pro 3-2-1
+  // Pular o countdown de 10s — vai direto pro 5-4-3-2-1
   skipEndroundCountdown() {
     clearInterval(this.endroundCountdownInterval);
     this.launchNextRound();
   }
 
-  // Inicia nova rodada da mesma categoria (vai para o 3-2-1)
+  // Inicia nova rodada da mesma categoria (vai para o 5-4-3-2-1)
   launchNextRound() {
+    clearInterval(this.endroundCountdownInterval);
     if (this.currentCategory) {
       this.startCountdown(this.currentCategory);
     } else {
