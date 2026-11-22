@@ -193,27 +193,32 @@
           </div>
         </div>
 
-        <!-- Countdown 10s + botão pular -->
-        <div class="endround-countdown">
-          <div class="endround-ring-wrap">
-            <svg viewBox="0 0 44 44" class="endround-svg">
-              <circle cx="22" cy="22" r="19" class="endround-ring-track"/>
-              <circle cx="22" cy="22" r="19" class="endround-ring-progress" id="endround-ring-progress"/>
-            </svg>
-            <span id="endround-countdown-num" class="endround-num">10</span>
-          </div>
-          <div class="endround-info">
-            <span class="endround-label">Próxima rodada começa em...</span>
-            <button id="btn-skip-endround" class="btn-skip-endround" type="button">
-              Pular contagem ›
-            </button>
-          </div>
-        </div>
+        <!-- Ações da rodada: Botão Grande Dinâmico de Pular Contagem + Mudar Categoria -->
+        <div class="timesup-actions-wrap">
+          <button id="btn-skip-endround" class="btn-hero-skip" type="button" aria-label="Pular contagem e jogar próxima palavra">
+            <div class="hero-skip-left">
+              <div class="hero-ring-wrap">
+                <svg viewBox="0 0 44 44" class="endround-svg">
+                  <circle cx="22" cy="22" r="19" class="endround-ring-track"/>
+                  <circle cx="22" cy="22" r="19" class="endround-ring-progress" id="endround-ring-progress"/>
+                </svg>
+                <span id="endround-countdown-num" class="hero-num">10</span>
+              </div>
+              <div class="hero-skip-info">
+                <strong class="hero-skip-title">PULAR CONTAGEM</strong>
+                <span class="hero-skip-sub">Próxima palavra em <span id="hero-countdown-label">10s</span></span>
+              </div>
+            </div>
+            <div class="hero-skip-cta">
+              <span>JOGAR AGORA</span>
+              <span class="hero-skip-arrow">⚡›</span>
+            </div>
+          </button>
 
-        <!-- Mudar de categoria -->
-        <button id="btn-back-home" class="btn btn-secondary btn-block">
-          🏠 Mudar Categoria
-        </button>
+          <button id="btn-back-home" class="btn btn-secondary btn-block btn-back-home" type="button">
+            <span>🏠 Escolher Outro Tema</span>
+          </button>
+        </div>
       </div>
     </section>
 

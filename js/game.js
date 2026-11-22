@@ -823,6 +823,8 @@ class HeadsUpGame {
 
     const update = (rem) => {
       if (this.endroundCountdownNum) this.endroundCountdownNum.textContent = rem;
+      const heroLabel = document.getElementById('hero-countdown-label');
+      if (heroLabel) heroLabel.textContent = `${rem}s`;
       if (this.endroundRingProgress) {
         const offset = CIRCUMFERENCE * (1 - rem / seconds);
         this.endroundRingProgress.style.strokeDashoffset = offset;
