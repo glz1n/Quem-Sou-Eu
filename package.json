@@ -2,12 +2,16 @@
   "name": "advinha-na-testa",
   "version": "1.0.0",
   "description": "Jogo de adivinhação web estilo telefone na testa (Heads Up)",
-  "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js"
   },
-  "keywords": ["game", "heads-up", "adivinha", "party-game"],
+  "keywords": [
+    "game",
+    "heads-up",
+    "adivinha",
+    "party-game"
+  ],
   "author": "",
   "license": "MIT"
 }
