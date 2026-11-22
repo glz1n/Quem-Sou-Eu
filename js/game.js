@@ -1,5 +1,5 @@
 // ==========================================================================
-// NA TESTA! - LÓGICA PRINCIPAL DO JOGO (COM SCREEN WAKE LOCK & CONTROLE ROBUSTO)
+// NA TESTA! - LÓGICA PRINCIPAL DO JOGO (COM UI MODAL, WAKE LOCK E TOQUES ULTRA-ROBUSTOS)
 // ==========================================================================
 
 class HeadsUpGame {
@@ -22,6 +22,7 @@ class HeadsUpGame {
     this.timeRemaining = this.settings.roundTime;
     this.timerInterval = null;
     this.countdownInterval = null;
+    this.isTimerPaused = false;
     this.gameState = 'HOME'; // HOME, COUNTDOWN, PLAYING, SUCCESS, TIMES_UP
 
     // Detecção do toque triplo (3 toques para acertar)
@@ -41,6 +42,11 @@ class HeadsUpGame {
     this.setupWakeLockListeners();
   }
 
+  // Helper para verificar se a rodada está em andamento
+  isPlaying() {
+    return this.gameState === 'PLAYING' || this.gameState === 'GAME';
+  }
+
   // Cache dos elementos de interface
   cacheDOMElements() {
     this.screens = {
@@ -53,7 +59,8 @@ class HeadsUpGame {
 
     this.modals = {
       settings: document.getElementById('modal-settings'),
-      rules: document.getElementById('modal-rules')
+      rules: document.getElementById('modal-rules'),
+      confirmExit: document.getElementById('modal-confirm-exit')
     };
 
     // Elementos da Tela Inicial
@@ -91,20 +98,29 @@ class HeadsUpGame {
     this.finalSkippedCount = document.getElementById('final-skipped-count');
     this.wordsRecapList = document.getElementById('words-recap-list');
 
-    // Botões
+    // Botões de Navegação & Ação
     this.btnOpenRules = document.getElementById('btn-open-rules');
     this.btnOpenSettings = document.getElementById('btn-open-settings');
     this.btnToggleFullscreen = document.getElementById('btn-toggle-fullscreen');
     this.fullscreenIcon = document.getElementById('fullscreen-icon');
+    
+    // Botões do Jogo
     this.btnGameSkip = document.getElementById('btn-game-skip');
     this.btnGameDirectCorrect = document.getElementById('btn-game-direct-correct');
     this.btnGameEndEarly = document.getElementById('btn-game-end-early');
+    
+    // Botões de Fim de Jogo
     this.btnPlayAgain = document.getElementById('btn-play-again');
     this.btnBackHome = document.getElementById('btn-back-home');
+    
+    // Botões de Modais
     this.btnCloseSettings = document.getElementById('btn-close-settings');
     this.btnSaveSettings = document.getElementById('btn-save-settings');
     this.btnCloseRules = document.getElementById('btn-close-rules');
     this.btnUnderstoodRules = document.getElementById('btn-understood-rules');
+    this.btnCancelExitX = document.getElementById('btn-cancel-exit-x');
+    this.btnContinuePlaying = document.getElementById('btn-continue-playing');
+    this.btnConfirmEndRound = document.getElementById('btn-confirm-end-round');
 
     // Configurações Inputs
     this.timeButtons = document.querySelectorAll('.time-btn');
@@ -117,7 +133,6 @@ class HeadsUpGame {
   // SCREEN WAKE LOCK: IMPEDE QUE A TELA DO CELULAR APAGUE DURANTE A PARTIDA
   // ==========================================================================
   async enableKeepScreenAlive() {
-    // 1. Tenta a API nativa Screen Wake Lock (suportada em Chrome, Safari 16.4+, Edge, Opera)
     if ('wakeLock' in navigator) {
       try {
         if (!this.wakeLock) {
@@ -125,15 +140,14 @@ class HeadsUpGame {
           this.wakeLock.addEventListener('release', () => {
             this.wakeLock = null;
           });
-          console.log('✅ Screen Wake Lock ativado com sucesso');
+          console.log('✅ Screen Wake Lock ativado');
         }
       } catch (err) {
-        console.warn('Screen Wake Lock não pôde ser ativado:', err);
+        console.warn('Wake Lock notice:', err);
       }
     }
 
-    // 2. Fallback para iOS Safari antigo / navegadores sem Wake Lock API:
-    // Cria um elemento de vídeo silencioso minúsculo em loop que engana o SO
+    // Fallback silencioso para iOS Safari antigo
     if (!this.noSleepMedia) {
       try {
         const video = document.createElement('video');
@@ -147,7 +161,6 @@ class HeadsUpGame {
         video.style.width = '1px';
         video.style.height = '1px';
         video.style.opacity = '0.01';
-        // Vídeo base64 silencioso de 1 frame
         video.src = 'data:video/mp4;base64,AAAAHGZ0eXBtcDQyAAAAAW1wNDJpc29tYXZjMQAAACJtb292AAAAbG12aGQAAAAAAAAAAAAAAAAAAAPoAAAAAAABAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAU10cmFrAAAAXHRraGQAAAABAAAAAA';
         document.body.appendChild(video);
         const playPromise = video.play();
@@ -155,9 +168,7 @@ class HeadsUpGame {
           playPromise.catch(() => {});
         }
         this.noSleepMedia = video;
-      } catch (e) {
-        // Fallback silencioso
-      }
+      } catch (e) {}
     }
   }
 
@@ -165,7 +176,6 @@ class HeadsUpGame {
     if (this.wakeLock) {
       this.wakeLock.release().catch(() => {});
       this.wakeLock = null;
-      console.log('Screen Wake Lock liberado');
     }
     if (this.noSleepMedia) {
       try {
@@ -177,9 +187,8 @@ class HeadsUpGame {
   }
 
   setupWakeLockListeners() {
-    // Re-ativa o wake lock se o usuário voltar para o navegador
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && (this.gameState === 'PLAYING' || this.gameState === 'COUNTDOWN')) {
+      if (document.visibilityState === 'visible' && this.isPlaying()) {
         this.enableKeepScreenAlive();
       }
     });
@@ -197,10 +206,17 @@ class HeadsUpGame {
     this.btnSaveSettings.addEventListener('click', () => this.closeModal(this.modals.settings));
 
     // Fechar modal ao clicar fora
-    [this.modals.settings, this.modals.rules].forEach(modal => {
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) this.closeModal(modal);
-      });
+    [this.modals.settings, this.modals.rules, this.modals.confirmExit].forEach(modal => {
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            this.closeModal(modal);
+            if (modal === this.modals.confirmExit) {
+              this.resumeGameTimer();
+            }
+          }
+        });
+      }
     });
 
     // Configurações de tempo (60, 120, 180s)
@@ -236,14 +252,17 @@ class HeadsUpGame {
     // DETECÇÃO DE TOQUE TRIPLO NA TELA INTEIRA (QUALQUER LUGAR DA TELA)
     // ==========================================================================
     const handleScreenTap = (e) => {
-      if (this.gameState !== 'PLAYING') return;
+      if (!this.isPlaying()) return;
 
-      // Se o clique foi nos botões de ação inferiores ou no topo, deixa os botões cuidarem
-      if (e.target.closest('.game-action-btn') || e.target.closest('.game-top-bar')) {
+      // Se qualquer modal estiver aberto, não conta toque do jogo
+      if (this.modals.confirmExit.classList.contains('active')) return;
+
+      // Se o clique foi nos botões de ação ou na barra superior, não conta toque da tela
+      if (e.target.closest('.game-action-btn') || e.target.closest('.game-top-bar') || e.target.closest('.modal-card')) {
         return;
       }
 
-      // Previne zoom por duplo/triplo clique nativo do mobile (Safari/Chrome)
+      // Previne zoom duplo nativo em smartphones
       if (e.cancelable && e.type !== 'click') {
         e.preventDefault();
       }
@@ -251,10 +270,10 @@ class HeadsUpGame {
       this.registerTap();
     };
 
-    // Registra evento na tela inteira do jogo (não apenas na caixinha central)
+    // Vincula na tela inteira do jogo
     this.screens.game.addEventListener('pointerdown', handleScreenTap, { passive: false });
 
-    // Helper para botões de ação garantirem resposta instantânea tanto em toque quanto em clique
+    // Helper robusto para botões de ação responderem instantaneamente a toque e clique
     const bindAction = (button, action) => {
       if (!button) return;
       let lastTrigger = 0;
@@ -265,7 +284,7 @@ class HeadsUpGame {
           e.stopPropagation();
         }
         const now = Date.now();
-        if (now - lastTrigger < 250) return; // Debounce contra duplo disparo
+        if (now - lastTrigger < 200) return; // Debounce suave
         lastTrigger = now;
         action();
       };
@@ -277,14 +296,29 @@ class HeadsUpGame {
     // Botão Pular Palavra
     bindAction(this.btnGameSkip, () => this.skipWord());
 
-    // Botão Acerto Direto (+1) - Alternativa prática para quem preferir botão
+    // Botão Acerto Direto (+1 Ponto)
     bindAction(this.btnGameDirectCorrect, () => this.handleCorrect());
 
-    // Botão Sair da Rodada
+    // Botão Sair da Rodada -> Abre Modal Bonito e Pausa o Cronômetro
     bindAction(this.btnGameEndEarly, () => {
-      if (confirm('Deseja realmente encerrar esta rodada agora?')) {
-        this.endRound();
-      }
+      this.pauseGameTimer();
+      this.openModal(this.modals.confirmExit);
+    });
+
+    // Ações do Modal de Saída
+    bindAction(this.btnContinuePlaying, () => {
+      this.closeModal(this.modals.confirmExit);
+      this.resumeGameTimer();
+    });
+
+    bindAction(this.btnCancelExitX, () => {
+      this.closeModal(this.modals.confirmExit);
+      this.resumeGameTimer();
+    });
+
+    bindAction(this.btnConfirmEndRound, () => {
+      this.closeModal(this.modals.confirmExit);
+      this.endRound();
     });
 
     // Botões de Fim de Jogo
@@ -302,7 +336,7 @@ class HeadsUpGame {
 
     // Suporte a Teclado (para testes no PC)
     window.addEventListener('keydown', (e) => {
-      if (this.gameState === 'PLAYING') {
+      if (this.isPlaying()) {
         if (e.code === 'Space') {
           e.preventDefault();
           this.registerTap();
@@ -313,12 +347,13 @@ class HeadsUpGame {
           e.preventDefault();
           this.skipWord();
         } else if (e.code === 'Escape') {
-          this.endRound();
+          this.pauseGameTimer();
+          this.openModal(this.modals.confirmExit);
         }
       }
     });
 
-    // Desbloqueia Web Audio no primeiro toque do usuário (obrigatório no iOS)
+    // Desbloqueia Web Audio no primeiro toque do usuário
     const unlockAudio = () => {
       sounds.resume();
       window.removeEventListener('pointerdown', unlockAudio);
@@ -391,16 +426,24 @@ class HeadsUpGame {
     Object.keys(this.screens).forEach(key => {
       this.screens[key].classList.toggle('active', key === screenName);
     });
-    this.gameState = screenName.toUpperCase();
+    
+    // Normalização do estado
+    if (screenName === 'game') {
+      this.gameState = 'PLAYING';
+    } else {
+      this.gameState = screenName.toUpperCase();
+    }
   }
 
   // Modal helpers
   openModal(modal) {
+    if (!modal) return;
     sounds.playTap();
     modal.classList.add('active');
   }
 
   closeModal(modal) {
+    if (!modal) return;
     sounds.playTap();
     modal.classList.remove('active');
   }
@@ -412,7 +455,7 @@ class HeadsUpGame {
       document.documentElement.requestFullscreen().then(() => {
         if (this.fullscreenIcon) this.fullscreenIcon.textContent = '🗗';
       }).catch(err => {
-        console.warn('Erro ao ativar tela cheia:', err);
+        console.warn('Tela cheia notice:', err);
       });
     } else {
       if (document.exitFullscreen) {
@@ -428,9 +471,7 @@ class HeadsUpGame {
     if (this.settings.vibrationEnabled && navigator.vibrate) {
       try {
         navigator.vibrate(pattern);
-      } catch (e) {
-        // Ignora caso restrito
-      }
+      } catch (e) {}
     }
   }
 
@@ -482,6 +523,7 @@ class HeadsUpGame {
     this.skippedWords = [];
     this.score = 0;
     this.timeRemaining = this.settings.roundTime;
+    this.isTimerPaused = false;
     this.resetTapCounter();
 
     // Garante que a tela continue ligada sem apagar
@@ -493,6 +535,7 @@ class HeadsUpGame {
     this.gameCategoryHint.textContent = this.currentCategory.name;
 
     this.showScreen('game');
+    this.gameState = 'PLAYING';
     this.nextWord();
     this.startTimer();
   }
@@ -500,7 +543,6 @@ class HeadsUpGame {
   // Avançar para a próxima palavra
   nextWord() {
     if (this.wordsQueue.length === 0) {
-      // Se acabaram as palavras, re-embaralha
       this.wordsQueue = this.shuffleWords(this.currentCategory.words);
     }
 
@@ -522,11 +564,11 @@ class HeadsUpGame {
   // escrito voce acertou"
   // ==========================================================================
   registerTap() {
-    if (this.gameState !== 'PLAYING') return;
+    if (!this.isPlaying()) return;
 
-    // Evita duplo disparo acidental se tocar com 2 dedos juntos (mínimo 70ms entre toques)
+    // Evita disparo duplicado acidental se tocar com 2 dedos juntos
     const now = Date.now();
-    if (now - this.lastTapTimestamp < 70) return;
+    if (now - this.lastTapTimestamp < 60) return;
     this.lastTapTimestamp = now;
 
     this.tapCount++;
@@ -561,7 +603,7 @@ class HeadsUpGame {
       return;
     }
 
-    // Janela confortável de 1800ms para o próximo toque (ótimo para telefone na testa)
+    // Janela confortável de 1800ms para o próximo toque (ideal para o telefone na testa)
     this.tapResetTimeout = setTimeout(() => {
       this.resetTapCounter();
     }, this.tapWindowMs);
@@ -599,7 +641,7 @@ class HeadsUpGame {
 
   // Quando o jogador acerta a palavra (após 3 toques ou botão direto)
   handleCorrect() {
-    if (this.gameState !== 'PLAYING') return;
+    if (!this.isPlaying()) return;
 
     this.correctWords.push(this.currentWord);
     this.score++;
@@ -619,11 +661,13 @@ class HeadsUpGame {
 
     // Transiciona para a tela verde com "VOCÊ ACERTOU!"
     this.showScreen('success');
+    this.gameState = 'SUCCESS';
 
     // Após 1 segundo, avança para a próxima palavra e volta para a tela de jogo
     setTimeout(() => {
       if (this.gameState === 'SUCCESS') {
         this.showScreen('game');
+        this.gameState = 'PLAYING';
         this.nextWord();
       }
     }, 1000);
@@ -631,7 +675,7 @@ class HeadsUpGame {
 
   // Pular palavra
   skipWord() {
-    if (this.gameState !== 'PLAYING') return;
+    if (!this.isPlaying()) return;
 
     sounds.playSkip();
     this.vibrate(80);
@@ -648,12 +692,24 @@ class HeadsUpGame {
     }, 150);
   }
 
+  // Pausar o cronômetro (quando abre o modal de confirmação de saída)
+  pauseGameTimer() {
+    this.isTimerPaused = true;
+  }
+
+  // Retomar o cronômetro
+  resumeGameTimer() {
+    this.isTimerPaused = false;
+  }
+
   // Cronômetro da Partida
   startTimer() {
     clearInterval(this.timerInterval);
     this.updateTimerDisplay();
 
     this.timerInterval = setInterval(() => {
+      if (this.isTimerPaused) return;
+
       this.timeRemaining--;
       this.updateTimerDisplay();
 

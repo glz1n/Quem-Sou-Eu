@@ -956,6 +956,44 @@ body.mirror-mode .game-word {
   border-color: var(--border-bright);
 }
 
+.btn-danger {
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+}
+
+.btn-danger:hover {
+  background: rgba(239, 68, 68, 0.35);
+  border-color: #ef4444;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.modal-card-confirm {
+  max-width: 420px;
+}
+
+.confirm-exit-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.confirm-exit-text {
+  font-size: 1rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.confirm-exit-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
 .btn-large {
   padding: 0.95rem 1.8rem;
   font-size: 1.1rem;

@@ -345,6 +345,32 @@
       </div>
     </div>
 
+
+    <!-- ==================== MODAL DE CONFIRMAÇÃO DE SAÍDA ==================== -->
+    <div id="modal-confirm-exit" class="modal-overlay">
+      <div class="modal-card modal-card-confirm">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <span class="modal-emoji">⏸️</span>
+            <h2 class="modal-title">Encerrar Rodada?</h2>
+          </div>
+          <button id="btn-cancel-exit-x" class="btn-close" aria-label="Fechar">✕</button>
+        </div>
+
+        <div class="modal-body confirm-exit-body">
+          <p class="confirm-exit-text">Deseja realmente sair agora? A rodada atual será finalizada e você verá o placar.</p>
+          <div class="confirm-exit-buttons">
+            <button id="btn-continue-playing" class="btn btn-primary btn-large btn-block" type="button">
+              <span>▶️ Continuar Jogando</span>
+            </button>
+            <button id="btn-confirm-end-round" class="btn btn-danger btn-large btn-block" type="button">
+              <span>⏹️ Sim, Encerrar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <!-- Scripts do Jogo -->
