@@ -15,6 +15,7 @@ class HeadsUpGame {
     // Estado do jogo
     this.currentCategory = null;
     this.wordsQueue = [];
+    this.usedWords = new Set();
     this.currentWord = '';
     this.correctWords = [];
     this.skippedWords = [];
@@ -519,6 +520,7 @@ class HeadsUpGame {
   // Iniciar a Rodada de Jogo
   startRound() {
     this.wordsQueue = this.shuffleWords(this.currentCategory.words);
+    this.usedWords = new Set(); // proteção anti-repetição
     this.correctWords = [];
     this.skippedWords = [];
     this.score = 0;
@@ -540,13 +542,19 @@ class HeadsUpGame {
     this.startTimer();
   }
 
-  // Avançar para a próxima palavra
+  // Avançar para a próxima palavra (sem repetição)
   nextWord() {
+    // Remove palavras já usadas da fila
+    this.wordsQueue = this.wordsQueue.filter(w => !this.usedWords.has(w));
+
+    // Se a fila ficou vazia, todas foram usadas — reinicia e embaralha novamente
     if (this.wordsQueue.length === 0) {
+      this.usedWords.clear();
       this.wordsQueue = this.shuffleWords(this.currentCategory.words);
     }
 
     this.currentWord = this.wordsQueue.pop();
+    this.usedWords.add(this.currentWord);
     this.gameWordDisplay.textContent = this.currentWord;
 
     // Efeito de entrada suave da palavra
