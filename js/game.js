@@ -678,6 +678,9 @@ class HeadsUpGame {
     this.showScreen('success');
     this.gameState = 'SUCCESS';
 
+    // Pausa o cronômetro principal durante a tela de sucesso
+    this.isTimerPaused = true;
+
     // Inicia contagem regressiva de 5s
     this.startSuccessCountdown(5);
   }
@@ -735,6 +738,8 @@ class HeadsUpGame {
   goToNextWordFromSuccess() {
     this.showScreen('game');
     this.gameState = 'PLAYING';
+    // Retoma o cronômetro principal ao voltar pro jogo
+    this.isTimerPaused = false;
     this.nextWord();
   }
 
