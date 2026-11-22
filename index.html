@@ -107,9 +107,9 @@
           <h1 id="game-word-display" class="game-word">CARREGANDO...</h1>
         </div>
 
-        <!-- Indicador visual sutil dos 3 toques -->
+        <!-- Indicador visual dos 3 toques -->
         <div class="tap-progress-container" id="tap-progress">
-          <p class="tap-instruction-label">Toque 3 vezes na tela ao acertar</p>
+          <p class="tap-instruction-label" id="tap-feedback-label">Toque 3 vezes na tela ao acertar</p>
           <div class="tap-dots">
             <span class="tap-dot" id="tap-dot-1"></span>
             <span class="tap-dot" id="tap-dot-2"></span>
@@ -118,13 +118,19 @@
         </div>
       </div>
 
-      <!-- Barra Inferior com botão opcional de Pular e Pausar -->
+      <!-- Barra Inferior com botões de Ação do Jogo -->
       <footer class="game-bottom-bar">
-        <button id="btn-game-skip" class="game-action-btn skip-btn" title="Pular Palavra">
-          <span>⏭️ Pular Palavra</span>
+        <button id="btn-game-skip" class="game-action-btn skip-btn" type="button" title="Pular Palavra">
+          <span class="btn-icon">⏭️</span>
+          <span class="btn-label">Pular Palavra</span>
         </button>
-        <button id="btn-game-end-early" class="game-action-btn exit-btn" title="Encerrar Rodada">
-          <span>⏹️ Sair</span>
+        <button id="btn-game-direct-correct" class="game-action-btn correct-btn" type="button" title="Marcar Acerto Direto">
+          <span class="btn-icon">✅</span>
+          <span class="btn-label">Acertou (+1)</span>
+        </button>
+        <button id="btn-game-end-early" class="game-action-btn exit-btn" type="button" title="Encerrar Rodada">
+          <span class="btn-icon">⏹️</span>
+          <span class="btn-label">Sair</span>
         </button>
       </footer>
     </section>
