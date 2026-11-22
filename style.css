@@ -314,45 +314,62 @@ html, body {
 }
 
 /* ================================================================
-   COUNTDOWN SCREEN
+   COUNTDOWN SCREEN & BANNER DA VEZ
    ================================================================ */
 #screen-countdown {
   background: var(--bg);
   align-items: center;
   justify-content: center;
-  gap: .9rem;
+  gap: .8rem;
   text-align: center;
-  padding: 2rem 1.5rem;
+  padding: 1.5rem 1.25rem;
 }
 
 .countdown-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  gap: .85rem;
   width: 100%;
 }
 
-.countdown-phone-illustration { font-size: 2.4rem; line-height: 1; }
-
-.countdown-instruction {
-  font-size: 1.45rem;
-  font-weight: 700;
-  color: var(--text);
-  letter-spacing: -.5px;
-  line-height: 1.25;
-  max-width: 300px;
+.player-turn-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.75rem 1.25rem;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(34, 197, 94, 0.15) 100%);
+  border: 1px solid var(--border-h);
+  border-radius: var(--r-lg);
+  width: 100%;
+  max-width: 380px;
 }
 
-.countdown-sub {
-  font-size: .88rem;
+.player-turn-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.player-turn-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+
+.player-turn-hint {
+  font-size: 0.85rem;
   color: var(--text-2);
-  max-width: 260px;
 }
 
 .countdown-number {
-  font-size: clamp(5.5rem, 22vw, 9rem);
-  font-weight: 700;
+  font-size: clamp(5.5rem, 20vw, 8.5rem);
+  font-weight: 800;
   letter-spacing: -4px;
   color: var(--text);
   line-height: 1;
@@ -368,7 +385,7 @@ html, body {
   display: inline-flex;
   align-items: center;
   gap: .4rem;
-  padding: .38rem .9rem;
+  padding: .35rem .85rem;
   background: var(--green-bg);
   border: 1px solid var(--green-brd);
   border-radius: var(--r-pill);
@@ -420,6 +437,7 @@ html, body {
 
 /* Category + score chips */
 .game-badge,
+.game-player-chip,
 .score-badge {
   display: inline-flex;
   align-items: center;
@@ -432,6 +450,13 @@ html, body {
   font-weight: 500;
   color: var(--text-2);
   line-height: 1;
+}
+
+.game-player-chip {
+  background: var(--indigo-bg);
+  border-color: var(--indigo-brd);
+  color: #fff;
+  font-weight: 700;
 }
 
 .score-badge strong {
@@ -731,69 +756,109 @@ html, body {
   color: var(--text-2);
 }
 
-/* Score summary */
-.score-summary-box {
+/* ================================================================
+   PLACAR GERAL DOS JOGADORES (LEADERBOARD)
+   ================================================================ */
+.scoreboard-section {
   display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  padding: 1rem 1.15rem;
+  flex-direction: column;
+  gap: 0.6rem;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
+  padding: 1rem;
 }
 
-.score-big-circle {
+.scoreboard-header {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  width: 74px; height: 74px;
-  border-radius: 50%;
-  background: var(--green-bg);
-  border: 2px solid var(--green-brd);
-  flex-shrink: 0;
+  justify-content: space-between;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
 }
 
-.score-num {
-  font-size: 1.9rem;
+.scoreboard-title {
+  font-size: 0.85rem;
   font-weight: 700;
-  color: var(--green);
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  letter-spacing: -0.2px;
 }
 
-.score-lbl {
-  font-size: .55rem;
+.scoreboard-round {
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: .07em;
-  text-transform: uppercase;
   color: var(--green);
-  opacity: .75;
+  background: var(--green-bg);
+  border: 1px solid var(--green-brd);
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--r-pill);
 }
 
-.score-quick-stats {
+.scoreboard-list {
   display: flex;
   flex-direction: column;
-  gap: .45rem;
-  flex: 1;
+  gap: 0.45rem;
 }
 
-.stat-item {
+.scoreboard-item {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
+  padding: 0.55rem 0.75rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  transition: all 0.15s ease;
 }
 
-.stat-val {
-  font-size: .95rem;
+.scoreboard-item.current-turn {
+  background: rgba(99, 102, 241, 0.12);
+  border-color: var(--indigo);
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.2);
+}
+
+.scoreboard-item-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.scoreboard-rank {
+  font-size: 0.95rem;
+  font-weight: 800;
+  min-width: 24px;
+  text-align: center;
+}
+
+.scoreboard-name {
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--text);
+}
+
+.scoreboard-badge-turn {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--indigo);
+  background: var(--indigo-bg);
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--r-pill);
+  letter-spacing: 0.05em;
+}
+
+.scoreboard-score {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--green);
   font-variant-numeric: tabular-nums;
 }
 
-.stat-name {
-  font-size: .72rem;
+.scoreboard-score small {
+  font-size: 0.72rem;
+  font-weight: 500;
   color: var(--text-3);
+  margin-left: 2px;
 }
 
 /* Word recap */
@@ -1123,6 +1188,158 @@ html, body {
 .modal-footer {
   padding: .75rem 1.25rem calc(.75rem + env(safe-area-inset-bottom, 0));
   border-top: 1px solid var(--border);
+}
+
+/* ===== MODAL DE PREPARAÇÃO DA PARTIDA ===== */
+.modal-card-setup {
+  max-width: 520px;
+}
+
+.modal-subtext {
+  font-size: 0.72rem;
+  color: var(--text-3);
+  margin-top: 1px;
+}
+
+.setup-players-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.players-count-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--green);
+  background: var(--green-bg);
+  border: 1px solid var(--green-brd);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--r-pill);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.players-inputs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.player-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 0.4rem 0.6rem;
+  transition: border-color 0.15s ease;
+}
+
+.player-input-row:focus-within {
+  border-color: var(--indigo);
+  box-shadow: 0 0 0 2px var(--indigo-bg);
+}
+
+.player-input-idx {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-3);
+  min-width: 20px;
+  text-align: center;
+}
+
+.player-input-field {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.2rem 0;
+}
+
+.player-input-field::placeholder {
+  color: var(--text-3);
+  font-weight: 400;
+}
+
+.btn-remove-player {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.12s ease;
+  flex-shrink: 0;
+}
+
+.btn-remove-player:hover {
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+.setup-player-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.2rem;
+}
+
+.btn-setup-action {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.55rem 0.8rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border-h);
+  border-radius: var(--r);
+  color: var(--text-2);
+  font-family: var(--font);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.btn-setup-action:hover {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--indigo);
+}
+
+.btn-setup-action-ghost {
+  background: transparent;
+  border-color: var(--border);
+}
+
+.btn-start-match {
+  background: linear-gradient(135deg, var(--indigo) 0%, var(--green) 100%);
+  color: #fff;
+  border: none;
+  padding: 0.85rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 16px rgba(34, 197, 94, 0.3);
+}
+
+.btn-start-match:hover {
+  opacity: 0.94;
+  transform: translateY(-1px);
 }
 
 /* ===== Settings Modal ===== */

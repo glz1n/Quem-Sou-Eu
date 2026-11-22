@@ -47,8 +47,8 @@
       <!-- Banner de Dica Rápida / Status Atual -->
       <section class="banner-quick-info">
         <div class="quick-info-pill">
-          <span class="pill-icon">⏱️</span>
-          <span>Tempo da Rodada: <strong id="home-current-time-badge">60s</strong></span>
+          <span class="pill-icon">👥</span>
+          <span>Modo: <strong>Roda da Galera</strong></span>
         </div>
         <div class="quick-info-pill hint-pill">
           <span class="pill-icon">👆</span>
@@ -73,13 +73,13 @@
     <!-- ==================== TELA DE CONTAGEM REGRESSIVA (5, 4, 3, 2, 1) ==================== -->
     <section id="screen-countdown" class="screen">
       <div class="countdown-card">
-        <div class="countdown-phone-illustration">
-          <span class="forehead-icon">👱‍♂️📱</span>
+        <!-- Anúncio de quem é a vez de jogar -->
+        <div class="player-turn-banner">
+          <span class="player-turn-badge">RODADA DA VEZ</span>
+          <h1 class="player-turn-title" id="countdown-player-title">Vez de Amanda</h1>
+          <p class="player-turn-hint" id="countdown-player-instruction">Coloque o telefone na testa da Amanda!</p>
         </div>
-        <div class="countdown-text-wrap">
-          <h2 class="countdown-instruction">Coloque o telefone na testa!</h2>
-          <p class="countdown-sub">Virado para a frente para os outros verem</p>
-        </div>
+
         <div id="countdown-number" class="countdown-number">5</div>
         <p class="countdown-tip">Dica: Ao acertar, toque 3 vezes na tela!</p>
       </div>
@@ -88,10 +88,11 @@
 
     <!-- ==================== TELA DO JOGO ==================== -->
     <section id="screen-game" class="screen">
-      <!-- Topo com Categoria e Cronômetro Pequeno no Canto -->
+      <!-- Topo com Categoria, Jogador da Vez e Cronômetro -->
       <header class="game-top-bar">
         <div class="game-meta-left">
           <span id="game-category-badge" class="game-badge">🎬 Filmes</span>
+          <span id="game-player-badge" class="game-player-chip">👑 Amanda</span>
           <span class="score-badge">⭐ <strong id="game-current-score">0</strong></span>
         </div>
 
@@ -154,40 +155,29 @@
     </section>
 
 
-    <!-- ==================== TELA DE TEMPO ESGOTADO (ACABOU O TEMPO!) ==================== -->
+    <!-- ==================== TELA DE RESULTADO (PLACAR DA RODA) ==================== -->
     <section id="screen-timesup" class="screen">
       <div class="timesup-card">
         <div class="timesup-header">
-          <span class="timesup-emoji">⏰</span>
-          <h1 class="timesup-title">ACABOU O TEMPO!</h1>
-          <p class="timesup-subtitle">Fim da rodada, confira o desempenho:</p>
+          <span class="timesup-emoji">🎉</span>
+          <h1 class="timesup-title" id="timesup-player-outcome">Amanda Acertou!</h1>
+          <p class="timesup-subtitle" id="timesup-player-sub">Mandou bem! Palavra: <strong>Titanic</strong></p>
         </div>
 
-        <div class="score-summary-box">
-          <div class="score-big-circle">
-            <span id="final-score-number" class="score-num">0</span>
-            <span class="score-lbl">ACERTOS</span>
+        <!-- Placar Geral da Galera (Leaderboard) -->
+        <div class="scoreboard-section">
+          <div class="scoreboard-header">
+            <span class="scoreboard-title">🏆 Placar da Galera</span>
+            <span class="scoreboard-round" id="scoreboard-round-info">Volta 1</span>
           </div>
-
-          <div class="score-quick-stats">
-            <div class="stat-item">
-              <span class="stat-val" id="final-category-name">Filmes</span>
-              <span class="stat-name">Tema</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-val" id="final-time-used">60s</span>
-              <span class="stat-name">Duração</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-val" id="final-skipped-count">0</span>
-              <span class="stat-name">Puladas</span>
-            </div>
+          <div class="scoreboard-list" id="scoreboard-list">
+            <!-- Cards de pontuação por jogador gerados via JS -->
           </div>
         </div>
 
         <!-- Palavras acertadas na rodada -->
         <div class="words-recap-section">
-          <h3 class="recap-title">Palavras acertadas:</h3>
+          <h3 class="recap-title">Histórico de Acertos:</h3>
           <div id="words-recap-list" class="words-tags-container">
             <!-- Tags das palavras acertadas -->
           </div>
@@ -206,7 +196,7 @@
               </div>
               <div class="hero-skip-info">
                 <strong class="hero-skip-title">PULAR CONTAGEM</strong>
-                <span class="hero-skip-sub">Próxima palavra em <span id="hero-countdown-label">10s</span></span>
+                <span class="hero-skip-sub">Próxima: <strong id="hero-next-player-name" class="next-player-highlight">Vez de Junior</strong> em <span id="hero-countdown-label">10s</span></span>
               </div>
             </div>
             <div class="hero-skip-cta">
@@ -223,28 +213,31 @@
     </section>
 
 
-    <!-- ==================== MODAL DE CONFIGURAÇÕES ==================== -->
-    <div id="modal-settings" class="modal-overlay">
-      <div class="modal-card">
+    <!-- ==================== MODAL DE PREPARAÇÃO DA PARTIDA ==================== -->
+    <div id="modal-game-setup" class="modal-overlay">
+      <div class="modal-card modal-card-setup">
         <div class="modal-header">
           <div class="modal-title-wrap">
-            <span class="modal-emoji">⚙️</span>
-            <h2 class="modal-title">Configurações</h2>
+            <span id="setup-category-icon" class="modal-emoji">🎬</span>
+            <div>
+              <h2 class="modal-title" id="setup-category-title">Filmes</h2>
+              <p class="modal-subtitle">Configurar Partida da Galera</p>
+            </div>
           </div>
-          <button id="btn-close-settings" class="btn-close" aria-label="Fechar">✕</button>
+          <button id="btn-close-setup" class="btn-close" aria-label="Fechar">✕</button>
         </div>
 
-        <div class="modal-body">
-          <!-- Tempo da Rodada (60s, 120s, 180s) conforme especificação -->
+        <div class="modal-body setup-body">
+          <!-- Tempo da Rodada (60s, 120s, 180s) -->
           <div class="setting-group">
             <label class="setting-label">
               <span class="setting-icon">⏱️</span>
               <div>
-                <strong>Tempo da Rodada</strong>
-                <p class="setting-desc">Duração de cada partida na testa</p>
+                <strong>Duração de Cada Vez</strong>
+                <p class="setting-desc">Tempo limite para adivinhar a palavra</p>
               </div>
             </label>
-            <div class="time-options-grid">
+            <div class="time-options-grid" id="setup-time-options">
               <button type="button" class="time-btn" data-time="60">
                 <span class="time-val">60s</span>
                 <span class="time-desc">Rápido</span>
@@ -260,6 +253,57 @@
             </div>
           </div>
 
+          <!-- Jogadores da Roda -->
+          <div class="setting-group">
+            <div class="setup-players-header">
+              <label class="setting-label">
+                <span class="setting-icon">👥</span>
+                <div>
+                  <strong>Quem vai jogar?</strong>
+                  <p class="setting-desc">O sorteio revezará a vez de todos igualmente</p>
+                </div>
+              </label>
+              <span class="players-count-badge" id="setup-players-count">4 na roda</span>
+            </div>
+
+            <!-- Lista de inputs de jogadores -->
+            <div class="players-inputs-list" id="setup-players-list">
+              <!-- Renderizado dinamicamente via JS -->
+            </div>
+
+            <!-- Botões rápidos de adicionar / preset -->
+            <div class="setup-player-actions">
+              <button type="button" id="btn-add-player" class="btn-setup-action">
+                <span>➕ Adicionar Jogador</span>
+              </button>
+              <button type="button" id="btn-reset-players" class="btn-setup-action btn-setup-action-ghost" title="Carregar nomes de exemplo">
+                <span>✨ Exemplo (4 nomes)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer setup-footer">
+          <button id="btn-start-game-with-players" class="btn btn-primary btn-block btn-start-match" type="button">
+            <span>🚀 Começar Rodada</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ==================== MODAL DE CONFIGURAÇÕES ==================== -->
+    <div id="modal-settings" class="modal-overlay">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <span class="modal-emoji">⚙️</span>
+            <h2 class="modal-title">Configurações</h2>
+          </div>
+          <button id="btn-close-settings" class="btn-close" aria-label="Fechar">✕</button>
+        </div>
+
+        <div class="modal-body">
           <!-- Efeitos Sonoros -->
           <div class="setting-item-toggle">
             <div class="setting-info">

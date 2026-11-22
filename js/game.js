@@ -12,6 +12,15 @@ class HeadsUpGame {
       mirrorEnabled: localStorage.getItem('headsup_mirror') === 'true'
     };
 
+    // Sistema de Jogadores da Roda
+    this.playerNames = JSON.parse(localStorage.getItem('headsup_players') || '["Amanda", "Junior", "Rachel", "Gui"]');
+    this.players = [];
+    this.playerQueue = [];
+    this.currentPlayer = null;
+    this.nextPlayer = null;
+    this.roundCycle = 1;
+    this.pendingCategory = null;
+
     // Estado do jogo
     this.currentCategory = null;
     this.wordsQueue = [];
@@ -63,8 +72,20 @@ class HeadsUpGame {
     this.modals = {
       settings: document.getElementById('modal-settings'),
       rules: document.getElementById('modal-rules'),
-      confirmExit: document.getElementById('modal-confirm-exit')
+      confirmExit: document.getElementById('modal-confirm-exit'),
+      gameSetup: document.getElementById('modal-game-setup')
     };
+
+    // Elementos do Modal de Setup da Partida
+    this.setupCategoryIcon = document.getElementById('setup-category-icon');
+    this.setupCategoryTitle = document.getElementById('setup-category-title');
+    this.setupPlayersCount = document.getElementById('setup-players-count');
+    this.setupPlayersList = document.getElementById('setup-players-list');
+    this.btnAddPlayer = document.getElementById('btn-add-player');
+    this.btnResetPlayers = document.getElementById('btn-reset-players');
+    this.btnStartGameWithPlayers = document.getElementById('btn-start-game-with-players');
+    this.btnCloseSetup = document.getElementById('btn-close-setup');
+    this.setupTimeButtons = document.querySelectorAll('#setup-time-options .time-btn');
 
     // Elementos da Tela Inicial
     this.categoriesGrid = document.getElementById('categories-grid');
@@ -72,9 +93,12 @@ class HeadsUpGame {
 
     // Elementos da Contagem Regressiva
     this.countdownNumber = document.getElementById('countdown-number');
+    this.countdownPlayerTitle = document.getElementById('countdown-player-title');
+    this.countdownPlayerInstruction = document.getElementById('countdown-player-instruction');
 
     // Elementos da Tela do Jogo
     this.gameCategoryBadge = document.getElementById('game-category-badge');
+    this.gamePlayerBadge = document.getElementById('game-player-badge');
     this.gameScoreDisplay = document.getElementById('game-current-score');
     this.gameTimerContainer = document.getElementById('game-timer-container');
     this.gameTimerText = document.getElementById('game-timer-text');
@@ -99,10 +123,15 @@ class HeadsUpGame {
     this.endroundCountdownNum = document.getElementById('endround-countdown-num');
     this.btnSkipEndround = document.getElementById('btn-skip-endround');
 
-    // Elementos da Tela de Fim de Jogo (Acabou o Tempo / Vitória)
+    // Elementos da Tela de Fim de Jogo (Acabou o Tempo / Vitória / Placar)
     this.timesupEmoji = document.querySelector('.timesup-emoji');
     this.timesupTitle = document.querySelector('.timesup-title');
     this.timesupSubtitle = document.querySelector('.timesup-subtitle');
+    this.timesupPlayerOutcome = document.getElementById('timesup-player-outcome');
+    this.timesupPlayerSub = document.getElementById('timesup-player-sub');
+    this.scoreboardList = document.getElementById('scoreboard-list');
+    this.scoreboardRoundInfo = document.getElementById('scoreboard-round-info');
+    this.heroNextPlayerName = document.getElementById('hero-next-player-name');
     this.finalScoreNumber = document.getElementById('final-score-number');
     this.finalCategoryName = document.getElementById('final-category-name');
     this.finalTimeUsed = document.getElementById('final-time-used');
@@ -215,8 +244,32 @@ class HeadsUpGame {
     this.btnCloseSettings.addEventListener('click', () => this.closeModal(this.modals.settings));
     this.btnSaveSettings.addEventListener('click', () => this.closeModal(this.modals.settings));
 
+    // Modal de Setup de Jogo
+    if (this.btnCloseSetup) {
+      this.btnCloseSetup.addEventListener('click', () => this.closeModal(this.modals.gameSetup));
+    }
+    if (this.btnAddPlayer) {
+      this.btnAddPlayer.addEventListener('click', () => this.addPlayerInput());
+    }
+    if (this.btnResetPlayers) {
+      this.btnResetPlayers.addEventListener('click', () => this.resetSamplePlayers());
+    }
+    if (this.btnStartGameWithPlayers) {
+      this.btnStartGameWithPlayers.addEventListener('click', () => this.startGameWithPlayers());
+    }
+
+    // Configurações de tempo no Modal de Setup (60s, 120s, 180s)
+    if (this.setupTimeButtons) {
+      this.setupTimeButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const time = parseInt(btn.dataset.time, 10);
+          this.setRoundTime(time);
+        });
+      });
+    }
+
     // Fechar modal ao clicar fora
-    [this.modals.settings, this.modals.rules, this.modals.confirmExit].forEach(modal => {
+    [this.modals.settings, this.modals.rules, this.modals.confirmExit, this.modals.gameSetup].forEach(modal => {
       if (modal) {
         modal.addEventListener('click', (e) => {
           if (e.target === modal) {
@@ -229,7 +282,7 @@ class HeadsUpGame {
       }
     });
 
-    // Configurações de tempo (60, 120, 180s)
+    // Configurações de tempo gerais (se houverem)
     this.timeButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         const time = parseInt(btn.dataset.time, 10);
@@ -398,10 +451,216 @@ class HeadsUpGame {
 
       card.addEventListener('click', () => {
         sounds.playTap();
-        this.startNewGame(category);
+        this.openGameSetup(category);
       });
 
       this.categoriesGrid.appendChild(card);
+    });
+  }
+
+  // ==========================================================================
+  // SETUP DA PARTIDA DA GALERA (TEMPO + NOMES DOS JOGADORES)
+  // ==========================================================================
+
+  // Abrir modal de setup da partida com a categoria escolhida
+  openGameSetup(category) {
+    this.pendingCategory = category;
+    if (this.setupCategoryIcon) this.setupCategoryIcon.textContent = category.icon;
+    if (this.setupCategoryTitle) this.setupCategoryTitle.textContent = category.name;
+    this.renderSetupPlayers();
+    this.updateSetupTimeButtons();
+    this.openModal(this.modals.gameSetup);
+  }
+
+  // Atualiza botões ativos de tempo no modal de setup
+  updateSetupTimeButtons() {
+    if (this.setupTimeButtons) {
+      this.setupTimeButtons.forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.dataset.time, 10) === this.settings.roundTime);
+      });
+    }
+  }
+
+  // Renderiza a lista de inputs de nomes dos jogadores no modal de setup
+  renderSetupPlayers() {
+    if (!this.setupPlayersList) return;
+    this.setupPlayersList.innerHTML = '';
+
+    if (!Array.isArray(this.playerNames) || this.playerNames.length === 0) {
+      this.playerNames = ['Amanda', 'Junior', 'Rachel', 'Gui'];
+    }
+
+    this.playerNames.forEach((name, idx) => {
+      const row = document.createElement('div');
+      row.className = 'player-input-row';
+
+      row.innerHTML = `
+        <span class="player-input-idx">#${idx + 1}</span>
+        <input type="text" class="player-input-field" maxlength="25" placeholder="Nome do jogador..." value="${name}">
+        ${this.playerNames.length > 1 ? `<button type="button" class="btn-remove-player" title="Remover jogador" aria-label="Remover">✕</button>` : ''}
+      `;
+
+      const input = row.querySelector('.player-input-field');
+      input.addEventListener('input', (e) => {
+        this.playerNames[idx] = e.target.value;
+        localStorage.setItem('headsup_players', JSON.stringify(this.playerNames));
+      });
+
+      const btnRemove = row.querySelector('.btn-remove-player');
+      if (btnRemove) {
+        btnRemove.addEventListener('click', () => {
+          this.removePlayerInput(idx);
+        });
+      }
+
+      this.setupPlayersList.appendChild(row);
+    });
+
+    if (this.setupPlayersCount) {
+      this.setupPlayersCount.textContent = `${this.playerNames.length} na roda`;
+    }
+  }
+
+  // Adicionar um novo jogador à lista de inputs
+  addPlayerInput(initialName = '') {
+    const nextNum = this.playerNames.length + 1;
+    const name = initialName.trim() || `Jogador ${nextNum}`;
+    this.playerNames.push(name);
+    localStorage.setItem('headsup_players', JSON.stringify(this.playerNames));
+    this.renderSetupPlayers();
+
+    // Auto-foco no novo input adicionado
+    setTimeout(() => {
+      const inputs = this.setupPlayersList.querySelectorAll('.player-input-field');
+      if (inputs.length > 0) {
+        inputs[inputs.length - 1].focus();
+        inputs[inputs.length - 1].select();
+      }
+    }, 50);
+    sounds.playTap();
+  }
+
+  // Remover jogador pelo índice
+  removePlayerInput(index) {
+    if (this.playerNames.length <= 1) return;
+    this.playerNames.splice(index, 1);
+    localStorage.setItem('headsup_players', JSON.stringify(this.playerNames));
+    this.renderSetupPlayers();
+    sounds.playTap();
+  }
+
+  // Resetar jogadores para o preset de exemplo
+  resetSamplePlayers() {
+    this.playerNames = ['Amanda', 'Junior', 'Rachel', 'Gui'];
+    localStorage.setItem('headsup_players', JSON.stringify(this.playerNames));
+    this.renderSetupPlayers();
+    sounds.playTap();
+  }
+
+  // Salvar nomes atuais digitados nos inputs
+  savePlayerNamesFromInputs() {
+    if (!this.setupPlayersList) return;
+    const inputs = this.setupPlayersList.querySelectorAll('.player-input-field');
+    const validNames = [];
+    inputs.forEach((input, i) => {
+      const val = input.value.trim();
+      validNames.push(val || `Jogador ${i + 1}`);
+    });
+
+    this.playerNames = validNames.length > 0 ? validNames : ['Amanda', 'Junior', 'Rachel', 'Gui'];
+    localStorage.setItem('headsup_players', JSON.stringify(this.playerNames));
+  }
+
+  // Iniciar partida após configurar tempo e jogadores
+  startGameWithPlayers() {
+    this.savePlayerNamesFromInputs();
+
+    // Cria os objetos dos jogadores para a sessão
+    this.players = this.playerNames.map((name, idx) => ({
+      id: `p_${idx + 1}_${Date.now()}`,
+      name: name,
+      score: 0,
+      roundsPlayed: 0
+    }));
+
+    this.roundCycle = 1;
+    // Sorteio uniforme da fila (cada um joga uma vez por volta, como em jogo de cartas)
+    this.playerQueue = this.shuffleWords([...this.players]);
+    this.advancePlayerTurn();
+
+    this.closeModal(this.modals.gameSetup);
+
+    if (this.pendingCategory) {
+      this.startNewGame(this.pendingCategory);
+    }
+  }
+
+  // Avança a vez de jogar de forma estritamente uniforme (estilo roda de cartas)
+  advancePlayerTurn() {
+    if (!this.players || this.players.length === 0) {
+      this.players = [{ id: 'p_1', name: 'Jogador 1', score: 0, roundsPlayed: 0 }];
+    }
+
+    // Se a fila da volta atual acabou, inicia uma nova volta completa com todos os jogadores
+    if (!this.playerQueue || this.playerQueue.length === 0) {
+      this.roundCycle++;
+      const nextCycleQueue = this.shuffleWords([...this.players]);
+
+      // Se houver mais de 1 jogador, evita que o mesmo jogador vá duas vezes seguidas na virada de volta
+      if (nextCycleQueue.length > 1 && this.currentPlayer && nextCycleQueue[0].id === this.currentPlayer.id) {
+        const temp = nextCycleQueue[0];
+        nextCycleQueue[0] = nextCycleQueue[nextCycleQueue.length - 1];
+        nextCycleQueue[nextCycleQueue.length - 1] = temp;
+      }
+
+      this.playerQueue = nextCycleQueue;
+    }
+
+    this.currentPlayer = this.playerQueue.shift();
+    this.currentPlayer.roundsPlayed++;
+
+    // Próximo jogador na fila para exibição antecipada na tela de resultado
+    if (this.playerQueue.length > 0) {
+      this.nextPlayer = this.playerQueue[0];
+    } else {
+      // Se a fila esvaziou agora, o próximo será um dos jogadores da próxima volta
+      this.nextPlayer = this.players.length > 1
+        ? this.players.find(p => p.id !== this.currentPlayer.id) || this.players[0]
+        : this.currentPlayer;
+    }
+  }
+
+  // Renderiza o placar geral da galera ordenado por pontos
+  renderScoreboard() {
+    if (!this.scoreboardList) return;
+    this.scoreboardList.innerHTML = '';
+
+    if (this.scoreboardRoundInfo) {
+      this.scoreboardRoundInfo.textContent = `Volta ${this.roundCycle}`;
+    }
+
+    // Ordena jogadores do maior pontuador para o menor
+    const sorted = [...this.players].sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+
+    sorted.forEach((player, idx) => {
+      const isCurrent = this.currentPlayer && player.id === this.currentPlayer.id;
+      const rankBadge = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+
+      const item = document.createElement('div');
+      item.className = `scoreboard-item ${isCurrent ? 'current-turn' : ''}`;
+
+      item.innerHTML = `
+        <div class="scoreboard-item-left">
+          <span class="scoreboard-rank">${rankBadge}</span>
+          <span class="scoreboard-name">${player.name}</span>
+          ${isCurrent ? '<span class="scoreboard-badge-turn">Acabou de jogar</span>' : ''}
+        </div>
+        <div class="scoreboard-score">
+          <strong>${player.score}</strong> <small>${player.score === 1 ? 'pt' : 'pts'}</small>
+        </div>
+      `;
+
+      this.scoreboardList.appendChild(item);
     });
   }
 
@@ -418,7 +677,16 @@ class HeadsUpGame {
       btn.classList.toggle('active', isActive);
     });
 
-    this.homeTimeBadge.textContent = `${this.settings.roundTime}s`;
+    if (this.setupTimeButtons) {
+      this.setupTimeButtons.forEach(btn => {
+        const isActive = parseInt(btn.dataset.time, 10) === this.settings.roundTime;
+        btn.classList.toggle('active', isActive);
+      });
+    }
+
+    if (this.homeTimeBadge) {
+      this.homeTimeBadge.textContent = `${this.settings.roundTime}s`;
+    }
   }
 
   // Configura o tempo da rodada (60s, 120s, 180s)
@@ -428,7 +696,14 @@ class HeadsUpGame {
     this.timeButtons.forEach(btn => {
       btn.classList.toggle('active', parseInt(btn.dataset.time, 10) === seconds);
     });
-    this.homeTimeBadge.textContent = `${seconds}s`;
+    if (this.setupTimeButtons) {
+      this.setupTimeButtons.forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.dataset.time, 10) === seconds);
+      });
+    }
+    if (this.homeTimeBadge) {
+      this.homeTimeBadge.textContent = `${seconds}s`;
+    }
     sounds.playTap();
   }
 
@@ -507,6 +782,16 @@ class HeadsUpGame {
     // Liga o Screen Wake Lock já na contagem
     this.enableKeepScreenAlive();
 
+    // Atualiza anúncio de quem é a vez de jogar
+    if (this.currentPlayer) {
+      if (this.countdownPlayerTitle) {
+        this.countdownPlayerTitle.textContent = `Vez de ${this.currentPlayer.name}`;
+      }
+      if (this.countdownPlayerInstruction) {
+        this.countdownPlayerInstruction.textContent = `Coloque o telefone na testa d... ${this.currentPlayer.name}!`;
+      }
+    }
+
     let count = 5;
     this.countdownNumber.textContent = count;
     sounds.playCountdownTick();
@@ -548,9 +833,12 @@ class HeadsUpGame {
     // Garante que a tela continue ligada sem apagar
     this.enableKeepScreenAlive();
 
-    // Atualiza cabeçalho do jogo
+    // Atualiza cabeçalho do jogo com categoria, jogador da vez e placar individual
     this.gameCategoryBadge.textContent = `${this.currentCategory.icon} ${this.currentCategory.name}`;
-    this.gameScoreDisplay.textContent = this.score;
+    if (this.gamePlayerBadge && this.currentPlayer) {
+      this.gamePlayerBadge.textContent = `👑 ${this.currentPlayer.name}`;
+    }
+    this.gameScoreDisplay.textContent = this.currentPlayer ? this.currentPlayer.score : this.score;
     this.gameCategoryHint.textContent = this.currentCategory.name;
 
     this.showScreen('game');
@@ -670,7 +958,10 @@ class HeadsUpGame {
 
     this.correctWords.push(this.currentWord);
     this.score++;
-    this.gameScoreDisplay.textContent = this.score;
+    if (this.currentPlayer) {
+      this.currentPlayer.score++;
+    }
+    this.gameScoreDisplay.textContent = this.currentPlayer ? this.currentPlayer.score : this.score;
 
     // Som de acerto, vibração e confetes
     sounds.playCorrect();
@@ -776,36 +1067,56 @@ class HeadsUpGame {
     }
 
     // Configura o cabeçalho para Vitória ou Tempo Esgotado
+    const playerName = this.currentPlayer ? this.currentPlayer.name : 'Jogador';
+
     if (this.timesupEmoji) {
       this.timesupEmoji.textContent = isWin ? '🎉' : '⏰';
     }
     if (this.timesupTitle) {
-      this.timesupTitle.textContent = isWin ? 'VOCÊ ACERTOU!' : 'ACABOU O TEMPO!';
+      this.timesupTitle.textContent = isWin ? `${playerName} Acertou!` : 'Tempo Esgotado!';
       this.timesupTitle.style.color = isWin ? 'var(--green)' : 'var(--text)';
     }
     if (this.timesupSubtitle) {
       this.timesupSubtitle.innerHTML = isWin
-        ? `Mandou bem! Palavra: <strong style="color:var(--text);font-size:1.05em">${this.currentWord}</strong>`
-        : `A rodada acabou! A palavra era: <strong style="color:var(--text);font-size:1.05em">${this.currentWord}</strong>`;
+        ? `Mandou muito bem! Palavra: <strong style="color:var(--text);font-size:1.05em">${this.currentWord}</strong>`
+        : `A rodada de ${playerName} acabou! A palavra era: <strong style="color:var(--text);font-size:1.05em">${this.currentWord}</strong>`;
+    }
+
+    // Atualiza Placar Geral dos Jogadores
+    this.renderScoreboard();
+
+    // Atualiza botão grande de pular contagem com o próximo jogador
+    if (this.heroNextPlayerName && this.nextPlayer) {
+      this.heroNextPlayerName.textContent = `Vez de ${this.nextPlayer.name}`;
     }
 
     // Preenche dados do resumo
-    this.finalScoreNumber.textContent = this.score;
-    this.finalCategoryName.textContent = this.currentCategory ? this.currentCategory.name : '-';
-    this.finalTimeUsed.textContent = `${this.settings.roundTime}s`;
-    this.finalSkippedCount.textContent = this.skippedWords.length;
+    if (this.finalScoreNumber) {
+      this.finalScoreNumber.textContent = this.currentPlayer ? this.currentPlayer.score : this.score;
+    }
+    if (this.finalCategoryName) {
+      this.finalCategoryName.textContent = this.currentCategory ? this.currentCategory.name : '-';
+    }
+    if (this.finalTimeUsed) {
+      this.finalTimeUsed.textContent = `${this.settings.roundTime}s`;
+    }
+    if (this.finalSkippedCount) {
+      this.finalSkippedCount.textContent = this.skippedWords.length;
+    }
 
     // Renderiza tags das palavras acertadas
-    this.wordsRecapList.innerHTML = '';
-    if (this.correctWords.length > 0) {
-      this.correctWords.forEach(word => {
-        const tag = document.createElement('span');
-        tag.className = 'word-tag-correct';
-        tag.textContent = `✓ ${word}`;
-        this.wordsRecapList.appendChild(tag);
-      });
-    } else {
-      this.wordsRecapList.innerHTML = '<span class="words-tags-empty">Nenhuma palavra acertada ainda. Continue tentando!</span>';
+    if (this.wordsRecapList) {
+      this.wordsRecapList.innerHTML = '';
+      if (this.correctWords.length > 0) {
+        this.correctWords.forEach(word => {
+          const tag = document.createElement('span');
+          tag.className = 'word-tag-correct';
+          tag.textContent = `✓ ${word}`;
+          this.wordsRecapList.appendChild(tag);
+        });
+      } else {
+        this.wordsRecapList.innerHTML = '<span class="words-tags-empty">Nenhuma palavra acertada ainda. Continue tentando!</span>';
+      }
     }
 
     this.showScreen('timesup');
@@ -856,10 +1167,11 @@ class HeadsUpGame {
     this.launchNextRound();
   }
 
-  // Inicia nova rodada da mesma categoria (vai para o 5-4-3-2-1)
+  // Inicia nova rodada da mesma categoria avançando para o próximo jogador da roda
   launchNextRound() {
     clearInterval(this.endroundCountdownInterval);
     if (this.currentCategory) {
+      this.advancePlayerTurn();
       this.startCountdown(this.currentCategory);
     } else {
       this.showScreen('home');
