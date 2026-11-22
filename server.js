@@ -17,13 +17,11 @@ const MIME_TYPES = {
 };
 
 const server = http.createServer((req, res) => {
-  // Limpa URL
   let safePath = req.url.split('?')[0];
   if (safePath === '/') safePath = '/index.html';
 
   const filePath = path.join(__dirname, safePath);
 
-  // Evita path traversal
   if (!filePath.startsWith(__dirname)) {
     res.writeHead(403, { 'Content-Type': 'text/plain' });
     return res.end('403 Proibido');
@@ -52,9 +50,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`\n==================================================`);
-  console.log(`🎮 Jogo "Na Testa!" rodando com sucesso!`);
-  console.log(`📡 Acesse no seu navegador: http://localhost:${PORT}`);
-  console.log(`📱 Para jogar no celular na mesma rede Wi-Fi, use o seu IP local.`);
-  console.log(`==================================================\n`);
+  console.log(`\n🎮 Jogo "Na Testa!" rodando: http://localhost:${PORT}\n`);
 });
