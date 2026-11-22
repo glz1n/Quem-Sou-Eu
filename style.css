@@ -66,6 +66,34 @@ html, body {
   touch-action: manipulation;
 }
 
+/* ===== GLOBAL SLEEK DARK SCROLLBAR ===== */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: var(--r-pill, 9999px);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
 /* ===== APP WRAPPER ===== */
 .app-container {
   position: absolute;
@@ -505,11 +533,11 @@ html, body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: .4rem;
+  gap: clamp(0.5rem, 2vh, 1.2rem);
   cursor: pointer;
   -webkit-user-select: none;
   user-select: none;
-  padding: 0.2rem 0;
+  padding: 0.35rem 0;
   overflow: hidden;
 }
 
@@ -518,17 +546,18 @@ html, body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: .25rem;
+  gap: .35rem;
   transition: transform .15s var(--ease), opacity .15s ease;
 }
 
 .word-category-hint {
-  font-size: .66rem;
+  font-size: .72rem;
   font-weight: 600;
-  letter-spacing: .09em;
+  letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--text-3);
   line-height: 1;
+  margin-bottom: 0.2rem;
 }
 
 .game-word {
@@ -537,10 +566,11 @@ html, body {
   color: var(--text);
   text-align: center;
   letter-spacing: -1.5px;
-  line-height: 1.1;
+  line-height: 1.16;
   word-break: break-word;
   hyphens: auto;
   max-width: 96%;
+  padding-bottom: 0.35rem; /* Evita que letras com perna (q, g, p, y) encostem no texto abaixo */
   transition: transform .12s var(--ease-snap);
 }
 
@@ -549,15 +579,16 @@ html, body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: .3rem;
+  gap: .45rem;
+  margin-top: clamp(0.85rem, 3vh, 1.6rem); /* Desce o texto dos 3 toques com respiro agradável */
   flex-shrink: 0;
 }
 
 .tap-instruction-label {
-  font-size: .7rem;
+  font-size: .78rem;
   color: var(--text-3);
-  font-weight: 400;
-  line-height: 1;
+  font-weight: 500;
+  line-height: 1.2;
   transition: color .2s;
 }
 
@@ -798,6 +829,10 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
+  max-height: 240px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 4px;
 }
 
 .scoreboard-item {
@@ -1226,7 +1261,28 @@ html, body {
   gap: 0.5rem;
   max-height: 220px;
   overflow-y: auto;
-  padding-right: 2px;
+  overflow-x: hidden;
+  padding-right: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) rgba(255, 255, 255, 0.03);
+}
+
+.players-inputs-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.players-inputs-list::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 9999px;
+}
+
+.players-inputs-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 9999px;
+}
+
+.players-inputs-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.38);
 }
 
 .player-input-row {
@@ -1327,17 +1383,19 @@ html, body {
 }
 
 .btn-start-match {
-  background: linear-gradient(135deg, var(--indigo) 0%, var(--green) 100%);
-  color: #fff;
-  border: none;
-  padding: 0.85rem 1.25rem;
-  font-size: 0.95rem;
+  background: var(--text);
+  color: var(--bg);
+  border: 1px solid var(--text);
+  padding: 0.8rem 1.25rem;
+  font-size: 0.92rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
-  box-shadow: 0 4px 16px rgba(34, 197, 94, 0.3);
+  border-radius: var(--r);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 
 .btn-start-match:hover {
+  background: #ffffff;
+  color: var(--bg);
   opacity: 0.94;
   transform: translateY(-1px);
 }
@@ -1724,33 +1782,35 @@ html, body {
     justify-content: center;
     align-items: center;
     padding: 0;
-    gap: 2px;
+    gap: 4px;
     overflow: hidden;
   }
 
   .word-category-hint {
-    font-size: 0.62rem;
+    font-size: 0.65rem;
     line-height: 1;
     letter-spacing: 0.12em;
+    margin-bottom: 2px;
   }
 
   .game-word {
     /* Escala com a altura da viewport (vh) para nunca estourar a tela em iPhone */
-    font-size: clamp(1.8rem, 15vh, 4rem);
-    line-height: 1.05;
+    font-size: clamp(1.8rem, 14vh, 3.8rem);
+    line-height: 1.12;
     letter-spacing: -1px;
     max-width: 96vw;
     word-break: normal;
+    padding-bottom: 4px;
   }
 
   .tap-progress-container {
-    gap: 2px;
-    margin-top: 2px;
+    gap: 3px;
+    margin-top: clamp(0.45rem, 2vh, 0.85rem);
     flex-shrink: 0;
   }
   .tap-instruction-label {
-    font-size: 0.62rem;
-    line-height: 1;
+    font-size: 0.65rem;
+    line-height: 1.1;
   }
   .tap-dots {
     gap: 0.35rem;
