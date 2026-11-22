@@ -646,85 +646,11 @@ html, body {
 
 /* Countdown ring */
 .success-next-countdown {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: .4rem;
-  margin-top: .4rem;
-}
-
-.success-next-ring {
-  position: relative;
-  width: 64px; height: 64px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.success-next-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%; height: 100%;
-  transform: rotate(-90deg);
-}
-
-.success-ring-track {
-  fill: none;
-  stroke: rgba(34,197,94,.15);
-  stroke-width: 3;
-}
-
-.success-ring-progress {
-  fill: none;
-  stroke: var(--green);
-  stroke-width: 3;
-  stroke-linecap: round;
-  /* circumference = 2π×19 ≈ 119.4 */
-  stroke-dasharray: 119.4;
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 1s linear;
-}
-
-.success-next-num {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--green);
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  position: relative;
-  z-index: 1;
-}
-
-.success-next-label {
-  font-size: .68rem;
-  color: rgba(34,197,94,.6);
-  letter-spacing: .05em;
-  text-transform: uppercase;
-  font-weight: 500;
+  display: none; /* removido — não usado mais */
 }
 
 /* Skip-wait button */
-.success-skip-btn {
-  margin-top: .2rem;
-  background: transparent;
-  border: 1px solid rgba(34,197,94,.3);
-  border-radius: var(--r-pill);
-  color: rgba(34,197,94,.7);
-  font-size: .78rem;
-  font-weight: 500;
-  padding: .35rem .9rem;
-  cursor: pointer;
-  font-family: var(--font);
-  transition: background .12s, color .12s, border-color .12s;
-}
-
-.success-skip-btn:hover {
-  background: rgba(34,197,94,.1);
-  color: var(--green);
-  border-color: var(--green-brd);
-}
-
-.success-skip-btn:active { transform: scale(.96); }
+.success-skip-btn { display: none; }
 
 /* ================================================================
    TIMES UP SCREEN
@@ -879,6 +805,89 @@ html, body {
   flex-direction: column;
   gap: .5rem;
 }
+
+/* End-round countdown (10s antes da próxima rodada) */
+.endround-countdown {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .9rem 1rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+
+.endround-ring-wrap {
+  position: relative;
+  width: 52px; height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.endround-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  transform: rotate(-90deg);
+}
+
+.endround-ring-track {
+  fill: none;
+  stroke: var(--border-h);
+  stroke-width: 3;
+}
+
+.endround-ring-progress {
+  fill: none;
+  stroke: var(--indigo);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 119.4;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s linear;
+}
+
+.endround-num {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--indigo);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.endround-info {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+
+.endround-label {
+  font-size: .78rem;
+  color: var(--text-2);
+}
+
+.btn-skip-endround {
+  display: inline-flex;
+  align-items: center;
+  padding: .3rem .75rem;
+  background: var(--indigo-bg);
+  border: 1px solid var(--indigo-brd);
+  border-radius: var(--r-pill);
+  color: var(--indigo);
+  font-size: .78rem;
+  font-weight: 600;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: background .12s, opacity .12s, transform .1s;
+  width: fit-content;
+}
+
+.btn-skip-endround:hover  { opacity: .85; }
+.btn-skip-endround:active { transform: scale(.96); }
 
 /* ================================================================
    SHARED BUTTON SYSTEM

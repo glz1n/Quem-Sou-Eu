@@ -24,6 +24,7 @@ class HeadsUpGame {
     this.timerInterval = null;
     this.countdownInterval = null;
     this.successCountdownInterval = null;
+    this.endroundCountdownInterval = null;
     this.isTimerPaused = false;
     this.gameState = 'HOME'; // HOME, COUNTDOWN, PLAYING, SUCCESS, TIMES_UP
 
@@ -92,9 +93,11 @@ class HeadsUpGame {
 
     // Elementos da Tela de Sucesso
     this.successWordText = document.getElementById('success-word-text');
-    this.successCountdownNum = document.getElementById('success-countdown-num');
-    this.successRingProgress = document.getElementById('success-ring-progress');
-    this.btnSuccessSkipWait = document.getElementById('btn-success-skip-wait');
+
+    // Elementos endround countdown (tela de resultado)
+    this.endroundRingProgress = document.getElementById('endround-ring-progress');
+    this.endroundCountdownNum = document.getElementById('endround-countdown-num');
+    this.btnSkipEndround = document.getElementById('btn-skip-endround');
 
     // Elementos da Tela de Fim de Jogo (Acabou o Tempo)
     this.finalScoreNumber = document.getElementById('final-score-number');
@@ -115,7 +118,6 @@ class HeadsUpGame {
     this.btnGameEndEarly = document.getElementById('btn-game-end-early');
     
     // Botões de Fim de Jogo
-    this.btnPlayAgain = document.getElementById('btn-play-again');
     this.btnBackHome = document.getElementById('btn-back-home');
     
     // Botões de Modais
@@ -326,21 +328,17 @@ class HeadsUpGame {
       this.endRound();
     });
 
-    // Pular espera na tela de sucesso
-    bindAction(this.btnSuccessSkipWait, () => {
-      this.skipSuccessCountdown();
+    // Pular espera na tela de sucesso (não mais utilizado, mas mantido por segurança)
+    // bindAction(this.btnSuccessSkipWait, () => { ... });
+
+    // Pular countdown de 10s na tela de resultado
+    bindAction(this.btnSkipEndround, () => {
+      this.skipEndroundCountdown();
     });
 
-    // Botões de Fim de Jogo
-    bindAction(this.btnPlayAgain, () => {
-      if (this.currentCategory) {
-        this.startCountdown(this.currentCategory);
-      } else {
-        this.showScreen('home');
-      }
-    });
-
+    // Botão mudar categoria
     bindAction(this.btnBackHome, () => {
+      clearInterval(this.endroundCountdownInterval);
       this.showScreen('home');
     });
 
@@ -667,79 +665,22 @@ class HeadsUpGame {
     // Atualiza texto da tela de sucesso
     this.successWordText.textContent = this.currentWord;
 
-    // Toca som triunfante e vibração festiva
+    // Som, vibração e confetes
     sounds.playCorrect();
     this.vibrate([100, 60, 150]);
-
-    // Chuva de confetes
     if (confetti) confetti.burst(65);
 
-    // Vai para a tela verde
+    // Flash verde por 1.5s, depois próxima palavra automaticamente
     this.showScreen('success');
     this.gameState = 'SUCCESS';
 
-    // Pausa o cronômetro principal durante a tela de sucesso
-    this.isTimerPaused = true;
-
-    // Inicia contagem regressiva de 5s
-    this.startSuccessCountdown(5);
-  }
-
-  // Contagem regressiva de 5s na tela de sucesso
-  startSuccessCountdown(seconds) {
-    clearInterval(this.successCountdownInterval);
-
-    const CIRCUMFERENCE = 119.4; // 2π × r=19
-    let remaining = seconds;
-
-    const updateRing = (rem) => {
-      const pct = rem / seconds;
-      const offset = CIRCUMFERENCE * (1 - pct);
-      if (this.successRingProgress) {
-        this.successRingProgress.style.strokeDashoffset = offset;
+    setTimeout(() => {
+      if (this.gameState === 'SUCCESS') {
+        this.showScreen('game');
+        this.gameState = 'PLAYING';
+        this.nextWord();
       }
-      if (this.successCountdownNum) {
-        this.successCountdownNum.textContent = rem;
-      }
-    };
-
-    // Estado inicial imediato (sem transição no primeiro frame)
-    if (this.successRingProgress) {
-      this.successRingProgress.style.transition = 'none';
-      this.successRingProgress.style.strokeDashoffset = 0;
-      // Força reflow antes de ativar transição
-      void this.successRingProgress.getBoundingClientRect();
-      this.successRingProgress.style.transition = 'stroke-dashoffset 1s linear';
-    }
-    updateRing(remaining);
-
-    this.successCountdownInterval = setInterval(() => {
-      remaining--;
-      updateRing(remaining);
-
-      if (remaining <= 0) {
-        clearInterval(this.successCountdownInterval);
-        if (this.gameState === 'SUCCESS') {
-          this.goToNextWordFromSuccess();
-        }
-      }
-    }, 1000);
-  }
-
-  // Clicou no botão da tela de sucesso → reinicia o countdown do zero
-  skipSuccessCountdown() {
-    if (this.gameState === 'SUCCESS') {
-      this.startSuccessCountdown(5); // reinicia do zero
-    }
-  }
-
-  // Volta ao jogo e carrega próxima palavra
-  goToNextWordFromSuccess() {
-    this.showScreen('game');
-    this.gameState = 'PLAYING';
-    // Retoma o cronômetro principal ao voltar pro jogo
-    this.isTimerPaused = false;
-    this.nextWord();
+    }, 1500);
   }
 
   // Pular palavra
@@ -816,6 +757,7 @@ class HeadsUpGame {
     clearInterval(this.timerInterval);
     clearInterval(this.countdownInterval);
     clearInterval(this.successCountdownInterval);
+    clearInterval(this.endroundCountdownInterval);
 
     // Libera o Wake Lock quando a rodada termina
     this.disableKeepScreenAlive();
@@ -848,6 +790,58 @@ class HeadsUpGame {
     }
 
     this.showScreen('timesup');
+
+    // Inicia o countdown de 10s para próxima rodada
+    this.startEndroundCountdown(10);
+  }
+
+  // Countdown de 10s na tela de resultado — ao acabar, vai pra 3-2-1 da mesma categoria
+  startEndroundCountdown(seconds) {
+    clearInterval(this.endroundCountdownInterval);
+
+    const CIRCUMFERENCE = 119.4;
+    let remaining = seconds;
+
+    const update = (rem) => {
+      if (this.endroundCountdownNum) this.endroundCountdownNum.textContent = rem;
+      if (this.endroundRingProgress) {
+        const offset = CIRCUMFERENCE * (1 - rem / seconds);
+        this.endroundRingProgress.style.strokeDashoffset = offset;
+      }
+    };
+
+    // Reset visual imediato
+    if (this.endroundRingProgress) {
+      this.endroundRingProgress.style.transition = 'none';
+      this.endroundRingProgress.style.strokeDashoffset = 0;
+      void this.endroundRingProgress.getBoundingClientRect();
+      this.endroundRingProgress.style.transition = 'stroke-dashoffset 1s linear';
+    }
+    update(remaining);
+
+    this.endroundCountdownInterval = setInterval(() => {
+      remaining--;
+      update(remaining);
+      if (remaining <= 0) {
+        clearInterval(this.endroundCountdownInterval);
+        this.launchNextRound();
+      }
+    }, 1000);
+  }
+
+  // Pular o countdown de 10s — vai direto pro 3-2-1
+  skipEndroundCountdown() {
+    clearInterval(this.endroundCountdownInterval);
+    this.launchNextRound();
+  }
+
+  // Inicia nova rodada da mesma categoria (vai para o 3-2-1)
+  launchNextRound() {
+    if (this.currentCategory) {
+      this.startCountdown(this.currentCategory);
+    } else {
+      this.showScreen('home');
+    }
   }
 }
 
