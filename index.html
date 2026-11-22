@@ -148,6 +148,23 @@
           <strong id="success-word-text" class="success-word-name">Titanic</strong>
         </div>
         <div class="success-pts-badge">+1 PONTO</div>
+
+        <!-- Contagem regressiva para próxima palavra -->
+        <div class="success-next-countdown">
+          <div class="success-next-ring">
+            <svg viewBox="0 0 44 44" class="success-next-svg">
+              <circle cx="22" cy="22" r="19" class="success-ring-track"/>
+              <circle cx="22" cy="22" r="19" class="success-ring-progress" id="success-ring-progress"/>
+            </svg>
+            <span id="success-countdown-num" class="success-next-num">5</span>
+          </div>
+          <span class="success-next-label">próxima palavra</span>
+        </div>
+
+        <!-- Botão para pular a espera -->
+        <button id="btn-success-skip-wait" class="success-skip-btn" type="button">
+          Pular espera →
+        </button>
       </div>
     </section>
 

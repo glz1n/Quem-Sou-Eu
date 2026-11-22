@@ -23,6 +23,7 @@ class HeadsUpGame {
     this.timeRemaining = this.settings.roundTime;
     this.timerInterval = null;
     this.countdownInterval = null;
+    this.successCountdownInterval = null;
     this.isTimerPaused = false;
     this.gameState = 'HOME'; // HOME, COUNTDOWN, PLAYING, SUCCESS, TIMES_UP
 
@@ -91,6 +92,9 @@ class HeadsUpGame {
 
     // Elementos da Tela de Sucesso
     this.successWordText = document.getElementById('success-word-text');
+    this.successCountdownNum = document.getElementById('success-countdown-num');
+    this.successRingProgress = document.getElementById('success-ring-progress');
+    this.btnSuccessSkipWait = document.getElementById('btn-success-skip-wait');
 
     // Elementos da Tela de Fim de Jogo (Acabou o Tempo)
     this.finalScoreNumber = document.getElementById('final-score-number');
@@ -320,6 +324,11 @@ class HeadsUpGame {
     bindAction(this.btnConfirmEndRound, () => {
       this.closeModal(this.modals.confirmExit);
       this.endRound();
+    });
+
+    // Pular espera na tela de sucesso
+    bindAction(this.btnSuccessSkipWait, () => {
+      this.skipSuccessCountdown();
     });
 
     // Botões de Fim de Jogo
@@ -663,22 +672,70 @@ class HeadsUpGame {
     this.vibrate([100, 60, 150]);
 
     // Chuva de confetes
-    if (confetti) {
-      confetti.burst(65);
-    }
+    if (confetti) confetti.burst(65);
 
-    // Transiciona para a tela verde com "VOCÊ ACERTOU!"
+    // Vai para a tela verde
     this.showScreen('success');
     this.gameState = 'SUCCESS';
 
-    // Após 1 segundo, avança para a próxima palavra e volta para a tela de jogo
-    setTimeout(() => {
-      if (this.gameState === 'SUCCESS') {
-        this.showScreen('game');
-        this.gameState = 'PLAYING';
-        this.nextWord();
+    // Inicia contagem regressiva de 5s
+    this.startSuccessCountdown(5);
+  }
+
+  // Contagem regressiva de 5s na tela de sucesso
+  startSuccessCountdown(seconds) {
+    clearInterval(this.successCountdownInterval);
+
+    const CIRCUMFERENCE = 119.4; // 2π × r=19
+    let remaining = seconds;
+
+    const updateRing = (rem) => {
+      const pct = rem / seconds;
+      const offset = CIRCUMFERENCE * (1 - pct);
+      if (this.successRingProgress) {
+        this.successRingProgress.style.strokeDashoffset = offset;
+      }
+      if (this.successCountdownNum) {
+        this.successCountdownNum.textContent = rem;
+      }
+    };
+
+    // Estado inicial imediato (sem transição no primeiro frame)
+    if (this.successRingProgress) {
+      this.successRingProgress.style.transition = 'none';
+      this.successRingProgress.style.strokeDashoffset = 0;
+      // Força reflow antes de ativar transição
+      void this.successRingProgress.getBoundingClientRect();
+      this.successRingProgress.style.transition = 'stroke-dashoffset 1s linear';
+    }
+    updateRing(remaining);
+
+    this.successCountdownInterval = setInterval(() => {
+      remaining--;
+      updateRing(remaining);
+
+      if (remaining <= 0) {
+        clearInterval(this.successCountdownInterval);
+        if (this.gameState === 'SUCCESS') {
+          this.goToNextWordFromSuccess();
+        }
       }
     }, 1000);
+  }
+
+  // Pula a espera e vai direto para a próxima palavra
+  skipSuccessCountdown() {
+    clearInterval(this.successCountdownInterval);
+    if (this.gameState === 'SUCCESS') {
+      this.goToNextWordFromSuccess();
+    }
+  }
+
+  // Volta ao jogo e carrega próxima palavra
+  goToNextWordFromSuccess() {
+    this.showScreen('game');
+    this.gameState = 'PLAYING';
+    this.nextWord();
   }
 
   // Pular palavra
@@ -754,6 +811,7 @@ class HeadsUpGame {
   endRound() {
     clearInterval(this.timerInterval);
     clearInterval(this.countdownInterval);
+    clearInterval(this.successCountdownInterval);
 
     // Libera o Wake Lock quando a rodada termina
     this.disableKeepScreenAlive();
