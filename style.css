@@ -346,61 +346,86 @@ html, body {
    ================================================================ */
 #screen-countdown {
   background: var(--bg);
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: .8rem;
   text-align: center;
-  padding: 1.5rem 1.25rem;
+  padding: env(safe-area-inset-top, 1rem) max(1rem, env(safe-area-inset-right)) env(safe-area-inset-bottom, 1rem) max(1rem, env(safe-area-inset-left));
+  height: 100%;
+  height: 100dvh;
 }
 
 .countdown-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: .85rem;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(0.75rem, 2.5vh, 1.4rem);
   width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
 }
 
 .player-turn-banner {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.3rem;
-  padding: 0.75rem 1.25rem;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(34, 197, 94, 0.15) 100%);
+  gap: 0.35rem;
+  padding: 0.85rem 1.4rem;
+  background: var(--surface);
   border: 1px solid var(--border-h);
   border-radius: var(--r-lg);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
   width: 100%;
-  max-width: 380px;
+  box-sizing: border-box;
 }
 
 .player-turn-badge {
-  font-size: 0.68rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--green);
+  background: var(--green-bg);
+  border: 1px solid var(--green-brd);
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--r-pill);
 }
 
 .player-turn-title {
-  font-size: 1.6rem;
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
   font-weight: 800;
-  color: var(--text);
+  color: #ffffff;
   letter-spacing: -0.5px;
-  line-height: 1.1;
+  line-height: 1.15;
+  margin: 0.1rem 0;
 }
 
 .player-turn-hint {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 500;
   color: var(--text-2);
 }
 
+.countdown-number-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(80px, 18vh, 130px);
+}
+
 .countdown-number {
-  font-size: clamp(5.5rem, 20vw, 8.5rem);
+  font-size: clamp(5rem, 18vw, 8rem);
   font-weight: 800;
-  letter-spacing: -4px;
+  letter-spacing: -3px;
   color: var(--text);
   line-height: 1;
+  text-shadow: 0 0 24px rgba(255, 255, 255, 0.15);
   animation: countPop .6s var(--ease-snap) both;
 }
 
@@ -412,13 +437,13 @@ html, body {
 .countdown-tip {
   display: inline-flex;
   align-items: center;
-  gap: .4rem;
-  padding: .35rem .85rem;
-  background: var(--green-bg);
-  border: 1px solid var(--green-brd);
+  gap: .45rem;
+  padding: .4rem .9rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
   border-radius: var(--r-pill);
-  font-size: .78rem;
-  color: var(--green);
+  font-size: .76rem;
+  color: var(--text-3);
   font-weight: 500;
 }
 
@@ -859,10 +884,77 @@ html, body {
 }
 
 .scoreboard-rank {
-  font-size: 0.95rem;
+  min-width: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-sm, 6px);
+  font-size: 0.72rem;
   font-weight: 800;
-  min-width: 24px;
-  text-align: center;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.rank-badge.rank-1 {
+  background: rgba(234, 179, 8, 0.15);
+  color: #eab308;
+  border: 1px solid rgba(234, 179, 8, 0.35);
+}
+
+.rank-badge.rank-2 {
+  background: rgba(148, 163, 184, 0.15);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.rank-badge.rank-3 {
+  background: rgba(217, 119, 6, 0.15);
+  color: #f59e0b;
+  border: 1px solid rgba(217, 119, 6, 0.35);
+}
+
+.rank-badge.rank-default {
+  background: var(--surface);
+  color: var(--text-3);
+  border: 1px solid var(--border);
+}
+
+.timesup-status-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: var(--green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.4rem;
+}
+
+.timesup-status-badge.timeout {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: var(--red);
+}
+
+.modal-category-icon-box {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-sm, 6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
 }
 
 .scoreboard-name {
@@ -1714,43 +1806,40 @@ html, body {
     font-size: 0.68rem;
   }
 
-  /* TELA DE CONTAGEM REGRESSIVA NA HORIZONTAL */
+  /* TELA DE CONTAGEM REGRESSIVA NA HORIZONTAL (HIERARQUIA LIMPA) */
   #screen-countdown {
-    padding: 0.5rem max(1.5rem, env(safe-area-inset-left));
-    gap: 0.4rem;
+    padding: max(6px, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-left)) max(6px, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-right));
     justify-content: center;
   }
   .countdown-card {
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 1.5rem;
-    max-width: 720px;
+    gap: clamp(0.35rem, 1.8vh, 0.75rem);
+    max-width: 440px;
   }
-  .countdown-phone-illustration {
-    font-size: 2.2rem;
+  .player-turn-banner {
+    padding: 0.45rem 1.1rem;
+    gap: 0.15rem;
+    max-width: 360px;
   }
-  .countdown-text-wrap {
-    text-align: left;
+  .player-turn-title {
+    font-size: clamp(1.2rem, 5vh, 1.6rem);
+    line-height: 1.1;
   }
-  .countdown-instruction {
-    font-size: 1.15rem;
-    max-width: 280px;
-    line-height: 1.2;
+  .player-turn-hint {
+    font-size: 0.72rem;
   }
-  .countdown-sub {
-    font-size: 0.78rem;
-    max-width: 260px;
+  .countdown-number-wrap {
+    height: clamp(55px, 16vh, 85px);
   }
   .countdown-number {
-    font-size: clamp(4.2rem, 15vw, 6.5rem);
-    min-width: 100px;
+    font-size: clamp(3.5rem, 16vh, 5.5rem);
     line-height: 1;
   }
   .countdown-tip {
-    font-size: 0.72rem;
-    padding: 0.25rem 0.7rem;
-    margin-top: 0.2rem;
+    font-size: 0.68rem;
+    padding: 0.25rem 0.65rem;
   }
 
   /* TELA DO JOGO NA HORIZONTAL (TELEFONE NA TESTA) */

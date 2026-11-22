@@ -4,6 +4,7 @@ const GAME_CATEGORIES = [
     id: 'filmes',
     name: 'Filmes & Séries',
     icon: '🎬',
+    svg: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>`,
     description: 'De clássicos do cinema a sucessos da Netflix',
     color: '#FF4757',
     words: [
@@ -29,6 +30,7 @@ const GAME_CATEGORIES = [
     id: 'personagens',
     name: 'Personagens & Famosos',
     icon: '🦸‍♂️',
+    svg: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><polygon points="12 2 13.5 5 17 5.5 14.5 8 15 11.5 12 10 9 11.5 9.5 8 7 5.5 10.5 5 12 2"/></svg>`,
     description: 'Heróis, vilões, desenhos e celebridades mundiais',
     color: '#3742FA',
     words: [
@@ -54,6 +56,7 @@ const GAME_CATEGORIES = [
     id: 'objetos',
     name: 'Objetos & Coisas',
     icon: '📦',
+    svg: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`,
     description: 'Itens do dia a dia, ferramentas e utensílios',
     color: '#2ED573',
     words: [
@@ -77,6 +80,7 @@ const GAME_CATEGORIES = [
     id: 'lugares',
     name: 'Lugares & Países',
     icon: '🗺️',
+    svg: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
     description: 'Cidades, países, monumentos e locais famosos',
     color: '#FFA502',
     words: [
@@ -98,6 +102,7 @@ const GAME_CATEGORIES = [
     id: 'animais',
     name: 'Animais & Natureza',
     icon: '🦁',
+    svg: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13c-2.5 0-4.5 1.5-4.5 3.5s2 3.5 4.5 3.5 4.5-1.5 4.5-3.5-2-3.5-4.5-3.5z"/><circle cx="6.5" cy="11.5" r="1.8"/><circle cx="10" cy="7" r="1.8"/><circle cx="14" cy="7" r="1.8"/><circle cx="17.5" cy="11.5" r="1.8"/></svg>`,
     description: 'Mamíferos, aves, répteis e animais marinhos',
     color: '#10AC84',
     words: [
@@ -118,6 +123,7 @@ const GAME_CATEGORIES = [
     id: 'profissoes',
     name: 'Profissões & Ações',
     icon: '💼',
+    svg: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`,
     description: 'Trabalhos, ofícios e atuações divertidas',
     color: '#9C88FF',
     words: [
@@ -137,6 +143,7 @@ const GAME_CATEGORIES = [
     id: 'aleatorio',
     name: 'Tudo Misturado',
     icon: '🎲',
+    svg: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>`,
     description: 'Mix insano com todas as categorias juntas',
     color: '#FF6B81',
     words: [] // Preenchido dinamicamente no carregamento combinando todas

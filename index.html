@@ -23,7 +23,7 @@
       <header class="app-header">
         <div class="brand">
           <div class="logo-badge">
-            <span class="logo-emoji">📱</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
           </div>
           <div>
             <h1 class="logo-title">Na Testa!</h1>
@@ -33,13 +33,13 @@
 
         <div class="header-actions">
           <button id="btn-open-rules" class="icon-btn" title="Como Jogar" aria-label="Como Jogar">
-            <span>❓</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           </button>
           <button id="btn-open-settings" class="icon-btn" title="Configurações" aria-label="Configurações">
-            <span>⚙️</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </button>
           <button id="btn-toggle-fullscreen" class="icon-btn" title="Tela Cheia" aria-label="Tela Cheia">
-            <span id="fullscreen-icon">⛶</span>
+            <svg id="fullscreen-icon-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
           </button>
         </div>
       </header>
@@ -47,11 +47,15 @@
       <!-- Banner de Dica Rápida / Status Atual -->
       <section class="banner-quick-info">
         <div class="quick-info-pill">
-          <span class="pill-icon">👥</span>
+          <span class="pill-icon">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
           <span>Modo: <strong>Roda da Galera</strong></span>
         </div>
         <div class="quick-info-pill hint-pill">
-          <span class="pill-icon">👆</span>
+          <span class="pill-icon">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
           <span>Acertou? Dê <strong>3 toques na tela</strong></span>
         </div>
       </section>
@@ -75,30 +79,41 @@
       <div class="countdown-card">
         <!-- Anúncio de quem é a vez de jogar -->
         <div class="player-turn-banner">
-          <span class="player-turn-badge">RODADA DA VEZ</span>
-          <h1 class="player-turn-title" id="countdown-player-title">Vez de Amanda</h1>
-          <p class="player-turn-hint" id="countdown-player-instruction">Coloque o telefone na testa da Amanda!</p>
+          <span class="player-turn-badge">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            RODADA DA VEZ
+          </span>
+          <h1 class="player-turn-title" id="countdown-player-title">Vez do Jogador</h1>
+          <p class="player-turn-hint" id="countdown-player-instruction">Coloque o telefone na testa!</p>
         </div>
 
-        <div id="countdown-number" class="countdown-number">5</div>
-        <p class="countdown-tip">Dica: Ao acertar, toque 3 vezes na tela!</p>
+        <!-- Número central gigante com hierarquia limpa -->
+        <div class="countdown-number-wrap">
+          <div id="countdown-number" class="countdown-number">5</div>
+        </div>
+
+        <!-- Dica discreta abaixo -->
+        <div class="countdown-tip">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Ao acertar, toque 3 vezes na tela</span>
+        </div>
       </div>
     </section>
 
 
     <!-- ==================== TELA DO JOGO ==================== -->
     <section id="screen-game" class="screen">
-      <!-- Topo com Categoria, Jogador da Vez e Cronômetro -->
+      <!-- Topo limpo: APENAS Categoria e Cronômetro (sem excesso de informações) -->
       <header class="game-top-bar">
         <div class="game-meta-left">
-          <span id="game-category-badge" class="game-badge">🎬 Filmes</span>
-          <span id="game-player-badge" class="game-player-chip">👑 Amanda</span>
-          <span class="score-badge">⭐ <strong id="game-current-score">0</strong></span>
+          <span id="game-category-badge" class="game-badge">Filmes & Séries</span>
         </div>
 
-        <!-- Cronômetro discreto no canto superior direito conforme pedido -->
+        <!-- Cronômetro discreto no canto superior direito -->
         <div id="game-timer-container" class="game-timer-corner">
-          <span class="timer-icon">⏳</span>
+          <span class="timer-icon">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </span>
           <span id="game-timer-text" class="timer-digits">01:00</span>
         </div>
       </header>
@@ -124,15 +139,21 @@
       <!-- Barra Inferior com botões de Ação do Jogo -->
       <footer class="game-bottom-bar">
         <button id="btn-game-skip" class="game-action-btn skip-btn" type="button" title="Pular Palavra">
-          <span class="btn-icon">⏭️</span>
+          <span class="btn-icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+          </span>
           <span class="btn-label">Pular Palavra</span>
         </button>
         <button id="btn-game-direct-correct" class="game-action-btn correct-btn" type="button" title="Marcar Acerto Direto">
-          <span class="btn-icon">✅</span>
+          <span class="btn-icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </span>
           <span class="btn-label">Acertou (+1)</span>
         </button>
         <button id="btn-game-end-early" class="game-action-btn exit-btn" type="button" title="Encerrar Rodada">
-          <span class="btn-icon">⏹️</span>
+          <span class="btn-icon">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+          </span>
           <span class="btn-label">Sair</span>
         </button>
       </footer>
@@ -159,15 +180,19 @@
     <section id="screen-timesup" class="screen">
       <div class="timesup-card">
         <div class="timesup-header">
-          <span class="timesup-emoji">🎉</span>
-          <h1 class="timesup-title" id="timesup-player-outcome">Amanda Acertou!</h1>
+          <div class="timesup-status-badge" id="timesup-status-icon">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </div>
+          <h1 class="timesup-title" id="timesup-player-outcome">Acertou!</h1>
           <p class="timesup-subtitle" id="timesup-player-sub">Mandou bem! Palavra: <strong>Titanic</strong></p>
         </div>
 
         <!-- Placar Geral da Galera (Leaderboard) -->
         <div class="scoreboard-section">
           <div class="scoreboard-header">
-            <span class="scoreboard-title">🏆 Placar da Galera</span>
+            <span class="scoreboard-title">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>Placar da Galera
+            </span>
             <span class="scoreboard-round" id="scoreboard-round-info">Volta 1</span>
           </div>
           <div class="scoreboard-list" id="scoreboard-list">
@@ -196,17 +221,18 @@
               </div>
               <div class="hero-skip-info">
                 <strong class="hero-skip-title">PULAR CONTAGEM</strong>
-                <span class="hero-skip-sub">Próxima: <strong id="hero-next-player-name" class="next-player-highlight">Vez de Junior</strong> em <span id="hero-countdown-label">10s</span></span>
+                <span class="hero-skip-sub">Próxima: <strong id="hero-next-player-name" class="next-player-highlight">Vez do Jogador</strong> em <span id="hero-countdown-label">10s</span></span>
               </div>
             </div>
             <div class="hero-skip-cta">
               <span>JOGAR AGORA</span>
-              <span class="hero-skip-arrow">⚡›</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
             </div>
           </button>
 
           <button id="btn-back-home" class="btn btn-secondary btn-block btn-back-home" type="button">
-            <span>🏠 Escolher Outro Tema</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>Escolher Outro Tema</span>
           </button>
         </div>
       </div>
@@ -218,7 +244,7 @@
       <div class="modal-card modal-card-setup">
         <div class="modal-header">
           <div class="modal-title-wrap">
-            <span id="setup-category-icon" class="modal-emoji">🎬</span>
+            <div id="setup-category-icon" class="modal-category-icon-box"></div>
             <div>
               <h2 class="modal-title" id="setup-category-title">Filmes</h2>
               <p class="modal-subtitle">Configurar Partida da Galera</p>
@@ -231,7 +257,9 @@
           <!-- Tempo da Rodada (60s, 120s, 180s) -->
           <div class="setting-group">
             <label class="setting-label">
-              <span class="setting-icon">⏱️</span>
+              <span class="setting-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
               <div>
                 <strong>Duração de Cada Vez</strong>
                 <p class="setting-desc">Tempo limite para adivinhar a palavra</p>
@@ -257,13 +285,15 @@
           <div class="setting-group">
             <div class="setup-players-header">
               <label class="setting-label">
-                <span class="setting-icon">👥</span>
+                <span class="setting-icon">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
                 <div>
                   <strong>Quem vai jogar?</strong>
                   <p class="setting-desc">O sorteio revezará a vez de todos igualmente</p>
                 </div>
               </label>
-              <span class="players-count-badge" id="setup-players-count">4 na roda</span>
+              <span class="players-count-badge" id="setup-players-count">2 jogadores</span>
             </div>
 
             <!-- Lista de inputs de jogadores -->
@@ -271,13 +301,11 @@
               <!-- Renderizado dinamicamente via JS -->
             </div>
 
-            <!-- Botões rápidos de adicionar / preset -->
+            <!-- Botão de adicionar jogador -->
             <div class="setup-player-actions">
               <button type="button" id="btn-add-player" class="btn-setup-action">
-                <span>➕ Adicionar Jogador</span>
-              </button>
-              <button type="button" id="btn-reset-players" class="btn-setup-action btn-setup-action-ghost" title="Carregar nomes de exemplo">
-                <span>✨ Exemplo (4 nomes)</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Adicionar Jogador</span>
               </button>
             </div>
           </div>
@@ -285,7 +313,7 @@
 
         <div class="modal-footer setup-footer">
           <button id="btn-start-game-with-players" class="btn btn-primary btn-block btn-start-match" type="button">
-            <span>🚀 Começar Rodada</span>
+            <span>Começar Rodada</span>
           </button>
         </div>
       </div>
@@ -297,7 +325,9 @@
       <div class="modal-card">
         <div class="modal-header">
           <div class="modal-title-wrap">
-            <span class="modal-emoji">⚙️</span>
+            <span class="modal-emoji">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </span>
             <h2 class="modal-title">Configurações</h2>
           </div>
           <button id="btn-close-settings" class="btn-close" aria-label="Fechar">✕</button>
@@ -307,7 +337,9 @@
           <!-- Efeitos Sonoros -->
           <div class="setting-item-toggle">
             <div class="setting-info">
-              <span class="setting-icon">🔊</span>
+              <span class="setting-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              </span>
               <div>
                 <strong>Efeitos Sonoros</strong>
                 <p class="setting-desc">Sons de contagem, acertos e apito final</p>
@@ -322,7 +354,9 @@
           <!-- Vibração Tátil (em celulares compatíveis) -->
           <div class="setting-item-toggle">
             <div class="setting-info">
-              <span class="setting-icon">📳</span>
+              <span class="setting-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/><path d="M1 8v8"/><path d="M23 8v8"/></svg>
+              </span>
               <div>
                 <strong>Vibração Tátil</strong>
                 <p class="setting-desc">Vibrar ao tocar na tela e ao acertar</p>
@@ -337,7 +371,9 @@
           <!-- Espelhar Texto (se a pessoa olhar na câmera frontal ou espelho) -->
           <div class="setting-item-toggle">
             <div class="setting-info">
-              <span class="setting-icon">🪞</span>
+              <span class="setting-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="m8 6-5 6 5 6V6Z"/><path d="m16 6 5 6-5 6V6Z"/></svg>
+              </span>
               <div>
                 <strong>Modo Espelho</strong>
                 <p class="setting-desc">Inverte o texto para leitura em espelho</p>
@@ -362,7 +398,9 @@
       <div class="modal-card">
         <div class="modal-header">
           <div class="modal-title-wrap">
-            <span class="modal-emoji">📖</span>
+            <span class="modal-emoji">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </span>
             <h2 class="modal-title">Como Jogar?</h2>
           </div>
           <button id="btn-close-rules" class="btn-close" aria-label="Fechar">✕</button>
@@ -394,7 +432,9 @@
           </div>
 
           <div class="rule-step highlight-rule">
-            <div class="rule-number">⭐</div>
+            <div class="rule-number">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
             <div class="rule-text">
               <strong>Acertou? Dê 3 Toques na Tela!</strong>
               <p>Ao acertar a palavra, dê <strong>3 cliques rápidos na tela</strong>. A tela ficará verde comemorando e somará +1 ponto automaticamente!</p>
@@ -414,7 +454,9 @@
       <div class="modal-card modal-card-confirm">
         <div class="modal-header">
           <div class="modal-title-wrap">
-            <span class="modal-emoji">⏸️</span>
+            <span class="modal-emoji">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            </span>
             <h2 class="modal-title">Encerrar Rodada?</h2>
           </div>
           <button id="btn-cancel-exit-x" class="btn-close" aria-label="Fechar">✕</button>
