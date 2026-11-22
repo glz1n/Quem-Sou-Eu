@@ -726,11 +726,10 @@ class HeadsUpGame {
     }, 1000);
   }
 
-  // Pula a espera e vai direto para a próxima palavra
+  // Clicou no botão da tela de sucesso → reinicia o countdown do zero
   skipSuccessCountdown() {
-    clearInterval(this.successCountdownInterval);
     if (this.gameState === 'SUCCESS') {
-      this.goToNextWordFromSuccess();
+      this.startSuccessCountdown(5); // reinicia do zero
     }
   }
 
