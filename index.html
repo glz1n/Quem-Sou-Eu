@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#121826">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Na Testa - Jogo by glz</title>
+  
+  <!-- Fontes Google Modernas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="app-container">
+    
+    <!-- ==================== TELA INICIAL ==================== -->
+    <main id="screen-home" class="screen active">
+      <header class="app-header">
+        <div class="brand">
+          <div class="logo-badge">
+            <span class="logo-emoji">📱</span>
+          </div>
+          <div>
+            <h1 class="logo-title">Na Testa!</h1>
+            <p class="logo-subtitle">jogo de adivinhação</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="btn-open-rules" class="icon-btn" title="Como Jogar" aria-label="Como Jogar">
+            <span>❓</span>
+          </button>
+          <button id="btn-open-settings" class="icon-btn" title="Configurações" aria-label="Configurações">
+            <span>⚙️</span>
+          </button>
+          <button id="btn-toggle-fullscreen" class="icon-btn" title="Tela Cheia" aria-label="Tela Cheia">
+            <span id="fullscreen-icon">⛶</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Banner de Dica Rápida / Status Atual -->
+      <section class="banner-quick-info">
+        <div class="quick-info-pill">
+          <span class="pill-icon">⏱️</span>
+          <span>Tempo da Rodada: <strong id="home-current-time-badge">60s</strong></span>
+        </div>
+        <div class="quick-info-pill hint-pill">
+          <span class="pill-icon">👆</span>
+          <span>Acertou? Dê <strong>3 toques na tela</strong></span>
+        </div>
+      </section>
+
+      <!-- Lista de Categorias -->
+      <section class="categories-section">
+        <div class="section-title-wrap">
+          <h2 class="section-title">Escolha uma Categoria</h2>
+          <span class="section-badge">Toque para jogar</span>
+        </div>
+
+        <div id="categories-grid" class="categories-grid">
+          <!-- Cards de categoria renderizados dinamicamente via JS -->
+        </div>
+      </section>
+    </main>
+
+
+    <!-- ==================== TELA DE CONTAGEM REGRESSIVA (3, 2, 1) ==================== -->
+    <section id="screen-countdown" class="screen">
+      <div class="countdown-card">
+        <div class="countdown-phone-illustration">
+          <span class="forehead-icon">👱‍♂️📱</span>
+        </div>
+        <h2 class="countdown-instruction">Coloque o telefone na testa!</h2>
+        <p class="countdown-sub">Virado para a frente para os outros verem</p>
+        <div id="countdown-number" class="countdown-number">3</div>
+        <p class="countdown-tip">Dica: Ao acertar, toque 3 vezes na tela!</p>
+      </div>
+    </section>
+
+
+    <!-- ==================== TELA DO JOGO ==================== -->
+    <section id="screen-game" class="screen">
+      <!-- Topo com Categoria e Cronômetro Pequeno no Canto -->
+      <header class="game-top-bar">
+        <div class="game-meta-left">
+          <span id="game-category-badge" class="game-badge">🎬 Filmes</span>
+          <span class="score-badge">⭐ <strong id="game-current-score">0</strong></span>
+        </div>
+
+        <!-- Cronômetro discreto no canto superior direito conforme pedido -->
+        <div id="game-timer-container" class="game-timer-corner">
+          <span class="timer-icon">⏳</span>
+          <span id="game-timer-text" class="timer-digits">01:00</span>
+        </div>
+      </header>
+
+      <!-- Área Central com a Palavra Gigante e Clara -->
+      <div id="touch-area" class="game-center-stage">
+        <div class="word-card-wrapper" id="word-card-wrapper">
+          <span id="game-category-hint" class="word-category-hint">CATEGORIA</span>
+          <h1 id="game-word-display" class="game-word">CARREGANDO...</h1>
+        </div>
+
+        <!-- Indicador visual sutil dos 3 toques -->
+        <div class="tap-progress-container" id="tap-progress">
+          <p class="tap-instruction-label">Toque 3 vezes na tela ao acertar</p>
+          <div class="tap-dots">
+            <span class="tap-dot" id="tap-dot-1"></span>
+            <span class="tap-dot" id="tap-dot-2"></span>
+            <span class="tap-dot" id="tap-dot-3"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra Inferior com botão opcional de Pular e Pausar -->
+      <footer class="game-bottom-bar">
+        <button id="btn-game-skip" class="game-action-btn skip-btn" title="Pular Palavra">
+          <span>⏭️ Pular Palavra</span>
+        </button>
+        <button id="btn-game-end-early" class="game-action-btn exit-btn" title="Encerrar Rodada">
+          <span>⏹️ Sair</span>
+        </button>
+      </footer>
+    </section>
+
+
+    <!-- ==================== TELA DE SUCESSO (VOCÊ ACERTOU! VERDE) ==================== -->
+    <section id="screen-success" class="screen">
+      <div class="success-content">
+        <div class="success-icon-wrap">
+          <span class="success-icon">🎉</span>
+        </div>
+        <h1 class="success-title">VOCÊ ACERTOU!</h1>
+        <div class="success-word-box">
+          <span class="success-word-label">Palavra:</span>
+          <strong id="success-word-text" class="success-word-name">Titanic</strong>
+        </div>
+        <div class="success-pts-badge">+1 PONTO</div>
+      </div>
+    </section>
+
+
+    <!-- ==================== TELA DE TEMPO ESGOTADO (ACABOU O TEMPO!) ==================== -->
+    <section id="screen-timesup" class="screen">
+      <div class="timesup-card">
+        <div class="timesup-header">
+          <span class="timesup-emoji">⏰</span>
+          <h1 class="timesup-title">ACABOU O TEMPO!</h1>
+          <p class="timesup-subtitle">Fim da rodada, confira o desempenho:</p>
+        </div>
+
+        <div class="score-summary-box">
+          <div class="score-big-circle">
+            <span id="final-score-number" class="score-num">0</span>
+            <span class="score-lbl">ACERTOS</span>
+          </div>
+
+          <div class="score-quick-stats">
+            <div class="stat-item">
+              <span class="stat-val" id="final-category-name">Filmes</span>
+              <span class="stat-name">Tema</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val" id="final-time-used">60s</span>
+              <span class="stat-name">Duração</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val" id="final-skipped-count">0</span>
+              <span class="stat-name">Puladas</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Palavras acertadas na rodada -->
+        <div class="words-recap-section">
+          <h3 class="recap-title">Palavras acertadas:</h3>
+          <div id="words-recap-list" class="words-tags-container">
+            <!-- Tags das palavras acertadas -->
+          </div>
+        </div>
+
+        <!-- Botões de Ação Final -->
+        <div class="timesup-actions">
+          <button id="btn-play-again" class="btn btn-primary btn-large">
+            <span>🔄 Jogar Novamente</span>
+          </button>
+          <button id="btn-back-home" class="btn btn-secondary btn-large">
+            <span>🏠 Escolher Outro Tema</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== MODAL DE CONFIGURAÇÕES ==================== -->
+    <div id="modal-settings" class="modal-overlay">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <span class="modal-emoji">⚙️</span>
+            <h2 class="modal-title">Configurações</h2>
+          </div>
+          <button id="btn-close-settings" class="btn-close" aria-label="Fechar">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <!-- Tempo da Rodada (60s, 120s, 180s) conforme especificação -->
+          <div class="setting-group">
+            <label class="setting-label">
+              <span class="setting-icon">⏱️</span>
+              <div>
+                <strong>Tempo da Rodada</strong>
+                <p class="setting-desc">Duração de cada partida na testa</p>
+              </div>
+            </label>
+            <div class="time-options-grid">
+              <button type="button" class="time-btn" data-time="60">
+                <span class="time-val">60s</span>
+                <span class="time-desc">Rápido</span>
+              </button>
+              <button type="button" class="time-btn active" data-time="120">
+                <span class="time-val">120s</span>
+                <span class="time-desc">Normal</span>
+              </button>
+              <button type="button" class="time-btn" data-time="180">
+                <span class="time-val">180s</span>
+                <span class="time-desc">Longo</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Efeitos Sonoros -->
+          <div class="setting-item-toggle">
+            <div class="setting-info">
+              <span class="setting-icon">🔊</span>
+              <div>
+                <strong>Efeitos Sonoros</strong>
+                <p class="setting-desc">Sons de contagem, acertos e apito final</p>
+              </div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="setting-sound" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Vibração Tátil (em celulares compatíveis) -->
+          <div class="setting-item-toggle">
+            <div class="setting-info">
+              <span class="setting-icon">📳</span>
+              <div>
+                <strong>Vibração Tátil</strong>
+                <p class="setting-desc">Vibrar ao tocar na tela e ao acertar</p>
+              </div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="setting-vibration" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Espelhar Texto (se a pessoa olhar na câmera frontal ou espelho) -->
+          <div class="setting-item-toggle">
+            <div class="setting-info">
+              <span class="setting-icon">🪞</span>
+              <div>
+                <strong>Modo Espelho</strong>
+                <p class="setting-desc">Inverte o texto para leitura em espelho</p>
+              </div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="setting-mirror">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="btn-save-settings" class="btn btn-primary btn-block">Salvar e Voltar</button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ==================== MODAL DE COMO JOGAR ==================== -->
+    <div id="modal-rules" class="modal-overlay">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <span class="modal-emoji">📖</span>
+            <h2 class="modal-title">Como Jogar?</h2>
+          </div>
+          <button id="btn-close-rules" class="btn-close" aria-label="Fechar">✕</button>
+        </div>
+
+        <div class="modal-body rules-body">
+          <div class="rule-step">
+            <div class="rule-number">1</div>
+            <div class="rule-text">
+              <strong>Escolha o Tema</strong>
+              <p>Selecione a categoria favorita (Filmes, Personagens, Objetos, etc.) e configure o tempo.</p>
+            </div>
+          </div>
+
+          <div class="rule-step">
+            <div class="rule-number">2</div>
+            <div class="rule-text">
+              <strong>Coloque o Celular na Testa</strong>
+              <p>Segure o telefone na sua testa na horizontal virado para a galera. Você não pode olhar a tela!</p>
+            </div>
+          </div>
+
+          <div class="rule-step">
+            <div class="rule-number">3</div>
+            <div class="rule-text">
+              <strong>Adivinhe com as Dicas</strong>
+              <p>Seus amigos farão mímicas, sons ou pistas sem falar o nome da palavra.</p>
+            </div>
+          </div>
+
+          <div class="rule-step highlight-rule">
+            <div class="rule-number">⭐</div>
+            <div class="rule-text">
+              <strong>Acertou? Dê 3 Toques na Tela!</strong>
+              <p>Ao acertar a palavra, dê <strong>3 cliques rápidos na tela</strong>. A tela ficará verde comemorando e somará +1 ponto automaticamente!</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="btn-understood-rules" class="btn btn-primary btn-block">Entendi, vamos jogar!</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Scripts do Jogo -->
+  <script src="words.js"></script>
+  <script src="sound.js"></script>
+  <script src="confetti.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
