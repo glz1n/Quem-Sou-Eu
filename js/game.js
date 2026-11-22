@@ -780,6 +780,16 @@ class HeadsUpGame {
     // Liga o Screen Wake Lock já na contagem
     this.enableKeepScreenAlive();
 
+    // Garante que haja um jogador ativo
+    if (!this.currentPlayer) {
+      if (this.players && this.players.length > 0) {
+        this.advancePlayerTurn();
+      } else {
+        this.players = [{ id: 'p_1', name: 'Jogador 1', score: 0, roundsPlayed: 0 }];
+        this.currentPlayer = this.players[0];
+      }
+    }
+
     // Atualiza anúncio de quem é a vez de jogar
     if (this.currentPlayer) {
       if (this.countdownPlayerTitle) {
@@ -957,7 +967,9 @@ class HeadsUpGame {
     if (this.currentPlayer) {
       this.currentPlayer.score++;
     }
-    this.gameScoreDisplay.textContent = this.currentPlayer ? this.currentPlayer.score : this.score;
+    if (this.gameScoreDisplay) {
+      this.gameScoreDisplay.textContent = this.currentPlayer ? this.currentPlayer.score : this.score;
+    }
 
     // Som de acerto, vibração e confetes
     sounds.playCorrect();
