@@ -1,4 +1,3 @@
-// Servidor estático HTTP nativo em Node.js (Zero dependências externas)
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -47,8 +46,4 @@ const server = http.createServer((req, res) => {
       res.end(content);
     }
   });
-});
-
-server.listen(PORT, () => {
-  console.log(`\n🎮 Jogo "Na Testa!" rodando: http://localhost:${PORT}\n`);
 });

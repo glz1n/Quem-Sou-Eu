@@ -1,17 +1,11 @@
 {
-  "name": "advinha-na-testa",
+  "name": "quem sou eu",
   "version": "1.0.0",
-  "description": "Jogo de adivinhação web estilo telefone na testa (Heads Up)",
+  "description": "jogo web",
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js"
   },
-  "keywords": [
-    "game",
-    "heads-up",
-    "adivinha",
-    "party-game"
-  ],
-  "author": "",
+  "author": "glz1n",
   "license": "MIT"
 }

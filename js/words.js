@@ -1,4 +1,3 @@
-// Banco de dados completo de palavras e termos categorizados para o jogo "Na Testa!"
 const GAME_CATEGORIES = [
   {
     id: 'filmes',
@@ -23,7 +22,27 @@ const GAME_CATEGORIES = [
       'The Last of Us', 'Duna', 'Top Gun: Maverick', 'Super Mario Bros: O Filme', 'Guardiões da Galáxia',
       'Moana', 'Encanto', 'Viva: A Vida é uma Festa', 'Ratatouille', 'Up: Altas Aventuras',
       'Os Incríveis', 'Detona Ralph', 'Zootopia', 'Homem de Ferro', 'Thor',
-      'Capitão América', 'Mulher-Maravilha', 'Aquaman', 'Todo Mundo em Pânico', 'Invocação do Mal'
+      'Capitão América', 'Mulher-Maravilha', 'Aquaman', 'Todo Mundo em Pânico', 'Invocação do Mal',
+      'A Chegada', 'Blade Runner', 'E.T.', 'Os Caçadores da Arca Perdida', 'Psicose',
+      'Um Sonho de Liberdade', 'O Silêncio dos Inocentes', 'Seven', 'O Lobo de Wall Street', 'A Rede Social',
+      'Whiplash', 'La La Land', 'O Prestígio', 'Ilha do Medo', 'Perdido em Marte',
+      'Gravidade', 'O Show de Truman', 'Clube dos Cinco', 'Debi & Lóide', 'John Wick',
+      'Mad Max', 'Logan', 'Venom', 'Doutor Estranho', 'Homem de Aço',
+      'Liga da Justiça', 'Esquadrão Suicida', 'Cavaleiro das Trevas', 'Kingsman', 'Missão Impossível',
+      'O Protetor', 'Rambo', 'Predador', 'Alien', 'Terminator',
+      'RoboCop', 'Duro de Matar', 'O Máskara', 'Todo Poderoso', 'Mente Brilhante',
+      'À Procura da Felicidade', 'O Diário de uma Paixão', 'Querido John', 'Um Amor para Recordar', 'Orgulho e Preconceito',
+      'Romeu e Julieta', 'Cleópatra', 'Ben-Hur', 'Os Dez Mandamentos', 'Troy',
+      '300', 'Rei Artur', 'Excalibur', 'Braveheart', 'Coração Valente',
+      'O Patriota', 'O Último Samurai', 'O Tigre e o Dragão', 'Herói', 'Atomic Blonde',
+      'Baby Driver', 'Bee Movie', 'Kubo e as Duas Cordas Mágicas', 'Coraline', 'A Noiva-Cadáver',
+      'O Estranho Mundo de Jack', 'A Família Addams', 'Os Fantasmas de Scrooge', 'O Príncipe do Egito', 'Hércules',
+      'Mulan', 'Pocahontas', 'O Corcunda de Notre Dame', 'A Princesa e o Sapo', 'Enrolados',
+      'Operação Big Hero', 'Raya e o Último Dragão', 'Luca', 'Soul', 'Red: Crescer é uma Fera',
+      'Elementos', 'Wish', 'Coco', 'Bolt', 'Lilo & Stitch',
+      'Irmão Urso', 'O Planeta dos Macacos', 'Jumanji', 'Percy Jackson & os Olimpianos', 'As Crônicas de Nárnia',
+      'O Hobbit', 'Eragon', 'Cidade dos Anjos', 'Ghost', 'Os Caça-Fantasmas',
+      'Poltergeist', 'O Exorcista', 'A Entidade', 'It: A Coisa', 'A Freira'
     ]
   },
   {
@@ -49,7 +68,8 @@ const GAME_CATEGORIES = [
       'Keanu Reeves', 'Will Smith', 'Tom Cruise', 'Leonardo DiCaprio', 'Zendaya',
       'Batman', 'Homem-Aranha', 'Mulher-Maravilha', 'Flash', 'Deadpool',
       'Popeye', 'Pica-Pau', 'Tom e Jerry', 'Garfield', 'Snoopy',
-      'Cebolinha', 'Mônica', 'Cascão', 'Magali', 'Chico Bento'
+      'Cebolinha', 'Mônica', 'Cascão', 'Magali', 'Chico Bento',
+      
     ]
   },
   {
@@ -67,13 +87,33 @@ const GAME_CATEGORIES = [
       'Fone de ouvido', 'Abajur', 'Carregador de celular', 'Espelho', 'Relógio de pulso',
       'Garrafa térmica', 'Panela de pressão', 'Ferro de passar', 'Mochila', 'Guardanapo',
       'Prancha de surf', 'Skate', 'Patins', 'Martelo', 'Trena',
-      'Guarda-roupa', 'Cofre', 'Câmera fotográfica', 'Chaveiro', 'Lanterna',
+      'Guarda-roupa', 'Cofre', 'Câmera', 'Chaveiro', 'Lanterna',
       'Alicate', 'Colchão', 'Pantufa', 'Pente', 'Balde',
-      'Vassoura', 'Rodo', 'Aspirador de pó', 'Tornozeleira', 'Guarda-sol',
-      'Saca-rolhas', 'Abridor de lata', 'Isqueiro', 'Vela aromática', 'Calculadora',
+      'Vassoura', 'Rodo', 'Aspirador de pó', 'Pregador', 'Guarda-sol',
+      'Saca-rolhas', 'Abridor de lata', 'Isqueiro', 'Chinelo', 'Calculadora',
       'Grampeador', 'Apontador', 'Teclado', 'Mouse gamer', 'Joystick',
       'Mala de viagem', 'Guilhotina de papel', 'Microfone', 'Pandeiro', 'Bateria musical',
-      'Capacete', 'Colete salva-vidas', 'Binóculo', 'Bússola', 'Telescópio'
+      'Capacete', 'Colete salva-vidas', 'Binóculo', 'Bússola', 'Telescópio',
+      'Chaleira', 'Torradeira', 'Sanduicheira', 'Air fryer', 'Panela',
+      'Frigideira', 'Tábua de cortar', 'Faca', 'Garfo', 'Colher',
+      'Prato', 'Copo', 'Caneca', 'Garrafa', 'Pote',
+      'Tupperware', 'Peneira', 'Espátula', 'Concha', 'Ralador',
+      'Descascador', 'Abrelatas', 'Tábua de passar', 'Cesto de roupa', 'Cabide',
+      'Torneira', 'Chuveiro', 'Vaso sanitário', 'Pia', 'Sabonete',
+      'Shampoo', 'Condicionador', 'Pasta de dente', 'Fio dental', 'Toalha',
+      'Edredom', 'Cortina', 'Tapete', 'Quadro', 'Vaso de planta',
+      'Luminária', 'Tomada', 'Extensão', 'Filtro de água', 'Purificador',
+      'Robô aspirador', 'Ferro de solda', 'Multímetro', 'Chave inglesa', 'Chave de boca',
+      'Chave allen', 'Serrote', 'Serra', 'Broca', 'Parafuso',
+      'Prego', 'Porca', 'Arruela', 'Nível', 'Esquadro',
+      'Compasso', 'Transferidor', 'Lápis', 'Caneta', 'Marca-texto',
+      'Borracha', 'Corretivo', 'Régua', 'Estojo', 'Caderno',
+      'Agenda', 'Post-it', 'Clips', 'Prendedor', 'Elástico',
+      'Fita adesiva', 'Saco de lixo', 'Lixeira', 'Esponja', 'Papel higiênico',
+      'Papel toalha', 'Toalha de mesa', 'Lenço umedecido', 'Fralda', 'Mamadeira',
+      'Chupeta', 'Carrinho de bebê', 'Cadeirinha de carro', 'Berço', 'Andador',
+      'Brinquedo', 'Ursinho', 'Boneca', 'Quebra-cabeça', 'Dominó',
+      'Baralho', 'Dado', 'Pião', 'Bola', 'Tênis'
     ]
   },
   {
@@ -95,7 +135,27 @@ const GAME_CATEGORIES = [
       'Praia de Copacabana', 'Dubai', 'Tóquio', 'Amsterdã', 'Barcelona',
       'Buenos Aires', 'Santiago do Chile', 'Pão de Açúcar', 'Lençóis Maranhenses', 'Ilhas Maldivas',
       'Bora Bora', 'Pisa (Torre)', 'Acrópole de Atenas', 'Ilha de Páscoa', 'Everest',
-      'Monte Fuji', 'Península Ibérica', 'Ponta do Seixas', 'Pantanal', 'Gramado'
+      'Monte Fuji', 'Península Ibérica', 'Ponta do Seixas', 'Pantanal', 'Gramado',
+      'Argentina', 'Chile', 'Uruguai', 'Paraguai', 'Bolívia',
+      'Peru', 'Colômbia', 'Venezuela', 'Equador', 'Guiana',
+      'Suriname', 'Estados Unidos', 'Rússia', 'China', 'Coreia do Sul',
+      'Coreia do Norte', 'Vietnã', 'Indonésia', 'Malásia', 'Singapura',
+      'Filipinas', 'Nova Zelândia', 'Fiji', 'Papua-Nova Guiné', 'África do Sul',
+      'Nigéria', 'Quênia', 'Etiópia', 'Gana', 'Senegal',
+      'Angola', 'Moçambique', 'Cabo Verde', 'Tanzânia', 'Uganda',
+      'Zimbábue', 'Zâmbia', 'Botsuana', 'Namíbia', 'Tunísia',
+      'Argélia', 'Líbia', 'Sudão', 'Israel', 'Jordânia',
+      'Líbano', 'Síria', 'Iraque', 'Irã', 'Turquia',
+      'Arábia Saudita', 'Emirados Árabes', 'Catar', 'Omã', 'Iêmen',
+      'Afeganistão', 'Paquistão', 'Bangladesh', 'Nepal', 'Butão',
+      'Sri Lanka', 'Mongólia', 'Cazaquistão', 'Uzbequistão', 'Geórgia',
+      'Armênia', 'Azerbaijão', 'Ucrânia', 'Polônia', 'República Tcheca',
+      'Eslováquia', 'Hungria', 'Romênia', 'Bulgária', 'Sérvia',
+      'Croácia', 'Eslovênia', 'Bósnia', 'Albânia', 'Macedônia do Norte',
+      'Montenegro', 'Bélgica', 'Holanda', 'Luxemburgo', 'Suíça',
+      'Áustria', 'Suécia', 'Noruega', 'Dinamarca', 'Finlândia',
+      'Islândia', 'Irlanda', 'Escócia', 'País de Gales', 'Inglaterra',
+      'Mônaco', 'Andorra', 'San Marino', 'Vaticano', 'Turcomenistão'
     ]
   },
   {
@@ -116,7 +176,27 @@ const GAME_CATEGORIES = [
       'Suricato', 'Lontra', 'Foca', 'Caranguejo', 'Água-viva',
       'Morcego', 'Coruja', 'Avestruz', 'Pavão', 'Camelo',
       'Dromedário', 'Tigre de Bengala', 'Castor', 'Esquilo', 'Gambá',
-      'Ornitorrinco', 'Hiena', 'Bicho-pau', 'Escorpião', 'Louva-a-deus'
+      'Ornitorrinco', 'Hiena', 'Bicho-pau', 'Escorpião', 'Louva-a-deus',
+      'Onça-parda', 'Jaguatirica', 'Lobo', 'Raposa', 'Coelho',
+      'Lebre', 'Hamster', 'Porquinho-da-índia', 'Chinchila', 'Furão',
+      'Doninha', 'Marta', 'Texugo', 'Morsa', 'Leão-marinho',
+      'Elefante-marinho', 'Orca', 'Cachalote', 'Narval', 'Beluga',
+      'Peixe-boi', 'Jacaré', 'Iguana', 'Dragão-de-komodo', 'Geco',
+      'Salamandra', 'Sapo', 'Rã', 'Jabuti', 'Cágado',
+      'Cobra-coral', 'Píton', 'Anaconda', 'Sucuri', 'Jiboia',
+      'Cascavel', 'Víbora', 'Tarântula', 'Aranha', 'Centopeia',
+      'Milípede', 'Formiga', 'Cupim', 'Abelha', 'Vespa',
+      'Marimbondo', 'Besouro', 'Joaninha', 'Libélula', 'Gafanhoto',
+      'Grilo', 'Cigarra', 'Mariposa', 'Borboleta', 'Lagarta',
+      'Mosquito', 'Mosca', 'Percevejo', 'Pulga', 'Carrapato',
+      'Tatu', 'Anta', 'Veado', 'Cervo', 'Alce',
+      'Rena', 'Búfalo', 'Bisão', 'Iaque', 'Bode',
+      'Carneiro', 'Ovelha', 'Cabra', 'Porco', 'Javali',
+      'Galinha', 'Galo', 'Pinto', 'Pato', 'Ganso',
+      'Cisne', 'Peru', 'Codorna', 'Faisão', 'Gaivota',
+      'Albatroz', 'Pelicano', 'Garça', 'Cegonha', 'Pardal',
+      'Canário', 'Sabiá', 'Bem-te-vi', 'Beija-flor', 'Corvo',
+      'Gavião', 'Falcão', 'Condor', 'Abutre', 'Urubu'
     ]
   },
   {
@@ -134,9 +214,29 @@ const GAME_CATEGORIES = [
       'Arquiteto', 'Engenheiro Civil', 'Pintor de Obras', 'Mecânico', 'Eletricista',
       'Encanador', 'Garçom', 'Barista', 'Cabeleireiro', 'Tatuador',
       'Guarda de Trânsito', 'Marinheiro', 'Pescador', 'Fazendeiro', 'Jardineiro',
-      'Advogado', 'Programador / Hacker', 'Cientista Maluco', 'Espião Secreto', 'Dublê de Cinema',
+      'Advogado', 'Programador', 'Cientista', 'Espião Secreto', 'Dublê de Cinema',
       'Personal Trainer', 'Bailarina', 'Salva-vidas', 'Carteiro', 'Bibliotecário',
-      'Guia Turístico', 'Padeiro', 'Açougueiro', 'Marceneiro', 'Costureira'
+      'Guia Turístico', 'Padeiro', 'Açougueiro', 'Marceneiro', 'Costureira',
+      'Enfermeiro', 'Farmacêutico', 'Fisioterapeuta', 'Nutricionista', 'Psicólogo',
+      'Psiquiatra', 'Pediatra', 'Cardiologista', 'Dermatologista', 'Oftalmologista',
+      'Otorrinolaringologista', 'Ortopedista', 'Ginecologista', 'Obstetra', 'Anestesista',
+      'Radiologista', 'Patologista', 'Epidemiologista', 'Paramédico', 'Socorrista',
+      'Ortodontista', 'Zootecnista', 'Agrônomo', 'Engenheiro de Software', 'Cientista de Dados',
+      'Analista de Sistemas', 'Designer de Interiores', 'Designer Gráfico', 'Oficial', 'Redator',
+      'Copywriter', 'Tradutor', 'Intérprete', 'Radialista', 'Apresentador',
+      'Ator', 'Atriz', 'Diretor de Cinema', 'Produtor de Cinema', 'Roteirista',
+      'Cenógrafo', 'Figurinista', 'Maquiador', 'Iluminador', 'Operador de Câmera',
+      'Editor de Vídeo', 'Animador', 'Dublador', 'Cantor', 'Compositor',
+      'Instrumentista', 'Pianista', 'Violonista', 'Baterista', 'Baixista',
+      'Saxofonista', 'Trompetista', 'Violinista', 'Flautista', 'Maestro',
+      'Regente de Coral', 'Dançarino', 'Coreógrafo', 'Modelo', 'Influenciador',
+      'Youtuber', 'Streamer', 'Empresário', 'Empreendedor', 'Vendedor',
+      'Caixa', 'Gerente', 'Diretor de Escola', 'CEO', 'Contador',
+      'Auditor', 'Economista', 'Corretor de Imóveis', 'Consultor Financeiro', 'Leiloeiro',
+      'Tabelião', 'Juiz', 'Promotor', 'Defensor Público', 'Delegado',
+      'Escrivão', 'Perito', 'Papiloscopista', 'Criminologista', 'Forense',
+      'Militar', 'Soldado', 'Sargento', 'Tenente', 'Capitão',
+      'Coronel', 'General', 'Aviador', 'Comissário de Bordo', 'Controlador Aéreo'
     ]
   },
   {
@@ -144,13 +244,12 @@ const GAME_CATEGORIES = [
     name: 'Tudo Misturado',
     icon: '🎲',
     svg: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>`,
-    description: 'Mix insano com todas as categorias juntas',
+    description: 'Mix de palavras com todas as categorias juntas',
     color: '#FF6B81',
-    words: [] // Preenchido dinamicamente no carregamento combinando todas
+    words: []
   }
 ];
 
-// Preencher a categoria aleatória combinando todas as outras
 (function initRandomCategory() {
   const allWords = [];
   GAME_CATEGORIES.forEach(cat => {

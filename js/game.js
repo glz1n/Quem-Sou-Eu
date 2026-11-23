@@ -85,7 +85,6 @@ class HeadsUpGame {
       gameSetup: document.getElementById('modal-game-setup')
     };
 
-    // Elementos do Modal de Setup da Partida
     this.setupCategoryIcon = document.getElementById('setup-category-icon');
     this.setupCategoryTitle = document.getElementById('setup-category-title');
     this.setupPlayersCount = document.getElementById('setup-players-count');
@@ -95,16 +94,13 @@ class HeadsUpGame {
     this.btnCloseSetup = document.getElementById('btn-close-setup');
     this.setupTimeButtons = document.querySelectorAll('#setup-time-options .time-btn');
 
-    // Elementos da Tela Inicial
     this.categoriesGrid = document.getElementById('categories-grid');
     this.homeTimeBadge = document.getElementById('home-current-time-badge');
 
-    // Elementos da Contagem Regressiva
     this.countdownNumber = document.getElementById('countdown-number');
     this.countdownPlayerTitle = document.getElementById('countdown-player-title');
     this.countdownPlayerInstruction = document.getElementById('countdown-player-instruction');
 
-    // Elementos da Tela do Jogo (topo limpo com apenas categoria e timer)
     this.gameCategoryBadge = document.getElementById('game-category-badge');
     this.gameTimerContainer = document.getElementById('game-timer-container');
     this.gameTimerText = document.getElementById('game-timer-text');
@@ -114,22 +110,18 @@ class HeadsUpGame {
     this.touchArea = document.getElementById('touch-area');
     this.tapFeedbackLabel = document.getElementById('tap-feedback-label');
 
-    // Indicador dos 3 toques
     this.tapDots = [
       document.getElementById('tap-dot-1'),
       document.getElementById('tap-dot-2'),
       document.getElementById('tap-dot-3')
     ];
 
-    // Elementos da Tela de Sucesso
     this.successWordText = document.getElementById('success-word-text');
 
-    // Elementos endround countdown (tela de resultado)
     this.endroundRingProgress = document.getElementById('endround-ring-progress');
     this.endroundCountdownNum = document.getElementById('endround-countdown-num');
     this.btnSkipEndround = document.getElementById('btn-skip-endround');
 
-    // Elementos da Tela de Fim de Jogo (Acabou o Tempo / Vitória / Placar)
     this.timesupStatusIcon = document.getElementById('timesup-status-icon');
     this.timesupTitle = document.querySelector('.timesup-title');
     this.timesupSubtitle = document.querySelector('.timesup-subtitle');

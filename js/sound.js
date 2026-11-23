@@ -1,6 +1,3 @@
-// Gerador de Áudio e Efeitos Sonoros usando Web Audio API nativo
-// Totalmente offline, zero dependência de arquivos externos
-
 class SoundManager {
   constructor() {
     this.ctx = null;
@@ -25,7 +22,6 @@ class SoundManager {
     }
   }
 
-  // Toque suave (usado no 1º e 2º toque de acerto ou cliques de UI)
   playTap(pitch = 1) {
     if (!this.enabled || !this.ctx) return;
     this.resume();
@@ -46,7 +42,6 @@ class SoundManager {
     osc.stop(this.ctx.currentTime + 0.05);
   }
 
-  // Som de contagem regressiva (3, 2, 1)
   playCountdownTick() {
     if (!this.enabled || !this.ctx) return;
     this.resume();
@@ -66,7 +61,6 @@ class SoundManager {
     osc.stop(this.ctx.currentTime + 0.12);
   }
 
-  // Som do início da rodada (JÁ!)
   playCountdownGo() {
     if (!this.enabled || !this.ctx) return;
     this.resume();
@@ -87,7 +81,6 @@ class SoundManager {
     osc.stop(this.ctx.currentTime + 0.35);
   }
 
-  // Som triunfante de "Você Acertou!" (Arpeggio brilhante e alegre)
   playCorrect() {
     if (!this.enabled || !this.ctx) return;
     this.resume();
@@ -114,7 +107,6 @@ class SoundManager {
     });
   }
 
-  // Som de pular palavra
   playSkip() {
     if (!this.enabled || !this.ctx) return;
     this.resume();
@@ -135,7 +127,6 @@ class SoundManager {
     osc.stop(this.ctx.currentTime + 0.15);
   }
 
-  // Alerta de tempo acabando (últimos 5 segundos)
   playWarningTick() {
     if (!this.enabled || !this.ctx) return;
     this.resume();
@@ -155,12 +146,11 @@ class SoundManager {
     osc.stop(this.ctx.currentTime + 0.08);
   }
 
-  // Som de fim de jogo "Acabou o tempo!"
   playTimesUp() {
     if (!this.enabled || !this.ctx) return;
     this.resume();
 
-    const notes = [440, 415.3, 392, 349.23]; // Triste/dramático descendente
+    const notes = [440, 415.3, 392, 349.23];
     const startTime = this.ctx.currentTime;
 
     notes.forEach((freq, idx) => {

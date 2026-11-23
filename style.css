@@ -1,9 +1,3 @@
-/* ==========================================================================
-   NA TESTA! — REDESIGN CLEAN MINIMAL
-   Linear / Vercel aesthetic: dark, precise, strong typography
-   All class names match the existing index.html exactly
-   ========================================================================== */
-
 :root {
   --bg:         #0a0a0b;
   --surface:    #111113;
@@ -38,7 +32,6 @@
   --ease-snap: cubic-bezier(.34,1.56,.64,1);
 }
 
-/* ===== RESET ===== */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0; padding: 0;
@@ -66,7 +59,6 @@ html, body {
   touch-action: manipulation;
 }
 
-/* ===== GLOBAL SLEEK DARK SCROLLBAR ===== */
 * {
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
@@ -94,7 +86,7 @@ html, body {
   background: transparent;
 }
 
-/* ===== APP WRAPPER ===== */
+
 .app-container {
   position: absolute;
   inset: 0;
@@ -108,7 +100,6 @@ html, body {
   box-sizing: border-box;
 }
 
-/* ===== SCREENS ===== */
 .screen {
   position: absolute;
   inset: 0;
@@ -133,15 +124,12 @@ html, body {
   z-index: 20;
 }
 
-/* ================================================================
-   HOME SCREEN
-   ================================================================ */
 #screen-home {
   background: var(--bg);
   padding-top: env(safe-area-inset-top, 0);
 }
 
-/* Header */
+
 .app-header {
   display: flex;
   align-items: center;
@@ -161,11 +149,10 @@ html, body {
   gap: .6rem;
 }
 
-/* logo-badge = colored square */
 .logo-badge {
   width: 30px;
   height: 30px;
-  background: var(--green);
+  background: #18181b;
   border-radius: 7px;
   display: flex;
   align-items: center;
@@ -209,7 +196,7 @@ html, body {
 .icon-btn:hover  { background: var(--surface-2); border-color: var(--border-h); color: var(--text); }
 .icon-btn:active { transform: scale(.93); }
 
-/* Quick-info banner */
+
 .banner-quick-info {
   display: flex;
   flex-wrap: wrap;
@@ -238,7 +225,6 @@ html, body {
   font-weight: 600;
 }
 
-/* Categories section */
 .categories-section {
   padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom, 0));
   flex: 1;
@@ -271,7 +257,6 @@ html, body {
   gap: .6rem;
 }
 
-/* Category cards */
 .category-card {
   position: relative;
   background: var(--surface);
@@ -301,7 +286,6 @@ html, body {
 .category-card:hover::before { opacity: 1; }
 .category-card:active { transform: scale(.97); }
 
-/* Full-width card (Tudo Misturado) */
 .category-card:last-child {
   grid-column: 1 / -1;
   flex-direction: row;
@@ -338,12 +322,9 @@ html, body {
 }
 
 .category-play-btn {
-  display: none; /* removed from visual; click is on whole card */
+  display: none;
 }
 
-/* ================================================================
-   COUNTDOWN SCREEN & BANNER DA VEZ
-   ================================================================ */
 #screen-countdown {
   background: var(--bg);
   display: flex;
@@ -447,9 +428,6 @@ html, body {
   font-weight: 500;
 }
 
-/* ================================================================
-   GAME SCREEN
-   ================================================================ */
 #screen-game {
   position: absolute;
   inset: 0;
@@ -468,11 +446,9 @@ html, body {
   transition: box-shadow .08s ease;
 }
 
-/* Tap flash ring */
 #screen-game.tap-flash-1 { box-shadow: inset 0 0 0 2px rgba(34,197,94,.35); }
 #screen-game.tap-flash-2 { box-shadow: inset 0 0 0 4px rgba(34,197,94,.65); }
 
-/* Top bar */
 .game-top-bar {
   display: flex;
   align-items: center;
@@ -488,7 +464,6 @@ html, body {
   gap: .4rem;
 }
 
-/* Category + score chips */
 .game-badge,
 .game-player-chip,
 .score-badge {
@@ -518,7 +493,6 @@ html, body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Timer — small, top-right corner */
 .game-timer-corner {
   display: inline-flex;
   align-items: center;
@@ -550,10 +524,9 @@ html, body {
   50%      { transform: scale(1.06); }
 }
 
-/* Center stage — the word */
 .game-center-stage {
   flex: 1 1 0%;
-  min-height: 0; /* CRÍTICO: permite que a área central encolha sem empurrar os botões */
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -595,17 +568,16 @@ html, body {
   word-break: break-word;
   hyphens: auto;
   max-width: 96%;
-  padding-bottom: 0.35rem; /* Evita que letras com perna (q, g, p, y) encostem no texto abaixo */
+  padding-bottom: 0.35rem;
   transition: transform .12s var(--ease-snap);
 }
 
-/* 3-tap indicator */
 .tap-progress-container {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: .45rem;
-  margin-top: clamp(1.1rem, 3.5vh, 2rem); /* Respiro confortável abaixo da palavra */
+  margin-top: clamp(1.1rem, 3.5vh, 2rem);
   flex-shrink: 0;
 }
 
@@ -636,7 +608,6 @@ html, body {
   transform: scale(1.2);
 }
 
-/* Bottom action bar */
 .game-bottom-bar {
   display: flex;
   align-items: center;
@@ -672,21 +643,16 @@ html, body {
 .game-action-btn .btn-icon { font-size: 1.05rem; line-height: 1; }
 .game-action-btn .btn-label { font-size: .66rem; font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
 
-/* Skip */
 .skip-btn { flex: 1.2; }
 .skip-btn:hover  { background: var(--indigo-bg); border-color: var(--indigo-brd); color: var(--indigo); }
 
-/* Correct / direct acerto */
 .correct-btn { flex: 1.5; }
 .correct-btn:hover { background: var(--green-bg); border-color: var(--green-brd); color: var(--green); }
 
-/* Exit */
 .exit-btn { flex: 0.85; }
 .exit-btn:hover { background: var(--red-bg); border-color: var(--red-brd); color: var(--red); }
 
-/* ================================================================
-   SUCCESS SCREEN
-   ================================================================ */
+
 #screen-success {
   background: #052e16;
   align-items: center;
@@ -754,17 +720,12 @@ html, body {
   letter-spacing: .05em;
 }
 
-/* Countdown ring */
 .success-next-countdown {
-  display: none; /* removido — não usado mais */
+  display: none;
 }
 
-/* Skip-wait button */
 .success-skip-btn { display: none; }
 
-/* ================================================================
-   TIMES UP / RESULT SCREEN
-   ================================================================ */
 #screen-timesup {
   position: absolute;
   inset: 0;
@@ -788,7 +749,7 @@ html, body {
   margin: 0 auto;
 }
 
-/* Header */
+
 .timesup-header {
   display: flex;
   flex-direction: column;
@@ -812,9 +773,6 @@ html, body {
   color: var(--text-2);
 }
 
-/* ================================================================
-   PLACAR GERAL DOS JOGADORES (LEADERBOARD)
-   ================================================================ */
 .scoreboard-section {
   display: flex;
   flex-direction: column;
@@ -988,7 +946,7 @@ html, body {
   margin-left: 2px;
 }
 
-/* Word recap */
+
 .words-recap-section {
   display: flex;
   flex-direction: column;
@@ -1028,9 +986,6 @@ html, body {
   font-style: italic;
 }
 
-/* ================================================================
-   BOTÃO HERO GRANDE & DINÂMICO DE PULAR CONTAGEM
-   ================================================================ */
 .timesup-actions-wrap {
   display: flex;
   flex-direction: column;
@@ -1171,9 +1126,6 @@ html, body {
   margin-bottom: 0.35rem;
 }
 
-/* ================================================================
-   CRÉDITOS DO AUTOR (@glmz1n)
-   ================================================================ */
 .app-credits {
   display: flex;
   align-items: center;
@@ -1219,7 +1171,6 @@ html, body {
   50% { transform: scale(1.22); }
 }
 
-/* Ajuste discreto na tela de jogo */
 #screen-game .app-credits {
   font-size: 0.63rem;
   padding: 2px 0 0;
@@ -1231,7 +1182,6 @@ html, body {
   opacity: 1;
 }
 
-/* Ajuste discreto na tela de contagem */
 #screen-countdown .app-credits {
   font-size: 0.68rem;
   padding: 0;
@@ -1243,9 +1193,6 @@ html, body {
   padding-bottom: max(12px, env(safe-area-inset-bottom));
 }
 
-/* ================================================================
-   SHARED BUTTON SYSTEM
-   ================================================================ */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -1291,9 +1238,6 @@ html, body {
 .btn-large { padding: .85rem 1.5rem; font-size: .92rem; }
 .btn-block  { width: 100%; }
 
-/* ================================================================
-   MODALS
-   ================================================================ */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -1330,7 +1274,6 @@ html, body {
   transform: translateY(0);
 }
 
-/* Handle bar */
 .modal-card::before {
   content: '';
   display: block;
@@ -1389,7 +1332,6 @@ html, body {
   border-top: 1px solid var(--border);
 }
 
-/* ===== MODAL DE PREPARAÇÃO DA PARTIDA ===== */
 .modal-card-setup {
   max-width: 520px;
 }
@@ -1564,7 +1506,6 @@ html, body {
   transform: translateY(-1px);
 }
 
-/* ===== Settings Modal ===== */
 .setting-group {
   display: flex;
   flex-direction: column;
@@ -1591,7 +1532,6 @@ html, body {
   margin-top: 2px;
 }
 
-/* Time picker */
 .time-options-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1635,7 +1575,6 @@ html, body {
   font-weight: 400;
 }
 
-/* Toggle rows */
 .setting-item-toggle {
   display: flex;
   align-items: center;
@@ -1658,7 +1597,6 @@ html, body {
   color: var(--text);
 }
 
-/* Toggle switch */
 .toggle-switch {
   position: relative;
   display: inline-block;
@@ -1698,7 +1636,6 @@ html, body {
   background: var(--green);
 }
 
-/* ===== Rules Modal ===== */
 .rules-body { gap: .2rem; }
 
 .rule-step {
@@ -1752,7 +1689,6 @@ html, body {
   color: var(--green);
 }
 
-/* ===== Confirm Exit Modal ===== */
 .modal-card-confirm .modal-body { gap: 1rem; }
 
 .confirm-exit-body { gap: 1rem; }
@@ -1768,17 +1704,10 @@ html, body {
   gap: .5rem;
 }
 
-/* ================================================================
-   MIRROR MODE
-   ================================================================ */
 .mirror-mode #screen-game {
   transform: scaleX(-1);
 }
 
-/* ================================================================
-   UTILITY
-   ================================================================ */
-/* Confetti canvas */
 #confetti-canvas {
   position: fixed;
   inset: 0;
@@ -1786,11 +1715,6 @@ html, body {
   z-index: 999;
 }
 
-/* ================================================================
-   RESPONSIVE DESIGN: MOBILE (PORTRAIT & LANDSCAPE), TABLET & PC
-   ================================================================ */
-
-/* TABLET & DESKTOP (telas verticais médias e grandes) */
 @media (min-width: 620px) and (min-height: 541px) {
   .app-container {
     max-width: 760px;
@@ -1828,18 +1752,14 @@ html, body {
   }
 }
 
-/* ================================================================
-   MODO HORIZONTAL / LANDSCAPE (TELEFONE NA TESTA)
-   A experiência principal do jogo — usa 100% da tela sem cortar botões!
-   ================================================================ */
+
 @media (orientation: landscape), (max-height: 520px) {
-  /* Contêiner ocupa toda a tela na horizontal */
+
   .app-container {
     max-width: 100% !important;
     border: none;
   }
 
-  /* TELA INICIAL NA HORIZONTAL */
   #screen-home {
     padding-left: max(1.2rem, env(safe-area-inset-left));
     padding-right: max(1.2rem, env(safe-area-inset-right));
@@ -1878,7 +1798,6 @@ html, body {
     font-size: 0.68rem;
   }
 
-  /* TELA DE CONTAGEM REGRESSIVA NA HORIZONTAL (HIERARQUIA LIMPA) */
   #screen-countdown {
     flex-direction: column !important;
     align-items: center !important;
@@ -1918,7 +1837,6 @@ html, body {
     padding: 0.25rem 0.65rem;
   }
 
-  /* TELA DO JOGO NA HORIZONTAL (TELEFONE NA TESTA) */
   #screen-game {
     padding: max(4px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
     justify-content: space-between;
@@ -1941,7 +1859,7 @@ html, body {
 
   .game-center-stage {
     flex: 1 1 0%;
-    min-height: 0; /* CRÍTICO: encolhe dinamicamente e impede que os botões cortem */
+    min-height: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1959,7 +1877,6 @@ html, body {
   }
 
   .game-word {
-    /* Escala com a altura da viewport (vh) para nunca estourar a tela em iPhone */
     font-size: clamp(1.8rem, 14vh, 3.8rem);
     line-height: 1.12;
     letter-spacing: -1px;
@@ -1985,7 +1902,6 @@ html, body {
     height: 7px;
   }
 
-  /* BOTÕES DE AÇÃO NA HORIZONTAL — 100% visíveis, sem corte no iPhone */
   .game-bottom-bar {
     gap: 0.5rem;
     padding: 2px 0 max(4px, env(safe-area-inset-bottom)) 0;
@@ -2009,7 +1925,6 @@ html, body {
     font-weight: 600;
   }
 
-  /* TELA DE RESULTADO NA HORIZONTAL — 100% visível sem cortes */
   #screen-timesup {
     padding: 0.5rem max(16px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-right));
     overflow-y: auto !important;
